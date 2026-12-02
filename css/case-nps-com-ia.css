@@ -115,9 +115,9 @@ body{margin:0}
 .prob-text .label{margin:clamp(32px,3.6cqi,48px) 0 14px;color:var(--accent-ink)}
 .prob-nums{grid-column:8/-1;align-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(32px,3.6cqi,48px)}
 .num{padding-top:24px;border-top:1px solid var(--rule)}
-.num b{display:block;font-size:clamp(64px,7.2cqi,116px);line-height:.9;font-weight:600;letter-spacing:-.06em;color:var(--accent);font-variant-numeric:tabular-nums}
+.num b{display:block;font-size:clamp(48px,4.8cqi,80px);line-height:.9;font-weight:600;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums}
 .is-dark .num b{color:#B04A5A}
-.num span{display:block;margin-top:14px;font-size:16px;line-height:1.5;color:var(--ink-2)}
+.num span{display:block;margin-top:18px;font-size:clamp(17px,1.3cqi,19px);line-height:1.45;color:var(--ink-2)}
 .wide-shot{margin:clamp(56px,6cqi,96px) 0 0}
 
 /* ---------- 02 Solução e experimentação ---------- */
@@ -169,13 +169,18 @@ body{margin:0}
 .res-band .eyebrow{color:#A49F95}
 .res-band .eyebrow .n{color:#F4F1EA}
 .res-band .h2{max-width:18ch}
-.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.25fr);align-items:end;column-gap:clamp(24px,4cqi,64px);margin-top:clamp(48px,5cqi,80px)}
-.ba-item b{display:block;font-size:clamp(72px,11cqi,184px);line-height:.85;font-weight:600;letter-spacing:-.065em;white-space:nowrap}
-.ba-item span{display:block;margin-top:18px;padding-top:14px;border-top:1px solid rgba(244,241,234,.2);font-size:16px;color:#A49F95}
+/* Antes → depois: cada coluna tem a largura do seu conteúdo, então o número nunca passa da linha abaixo dele
+   e a seta fica a mesma distância dos dois valores.
+   A seta fica centralizada na altura dos números: desconta a altura da legenda (margem + respiro + 1 linha). */
+.ba-cap{margin:clamp(48px,5cqi,80px) 0 0;font-size:clamp(16px,1.3cqi,18px);line-height:1.5;color:#A49F95}
+.ba{--ba-fs:clamp(48px,7.2cqi,112px);--ba-lbl:clamp(16px,1.3cqi,18px);--ba-arw:clamp(24px,2.4cqi,36px);display:grid;grid-template-columns:max-content auto max-content;justify-content:start;align-items:end;column-gap:clamp(24px,3.6cqi,56px);margin-top:clamp(20px,2cqi,28px)}
+.ba-item{margin:0}
+.ba-item b{display:block;font-size:var(--ba-fs);line-height:.85;font-weight:600;letter-spacing:-.05em;white-space:nowrap}
+.ba-item span{display:block;margin-top:20px;padding-top:14px;border-top:1px solid rgba(244,241,234,.2);font-size:var(--ba-lbl);line-height:1.5;color:#C9C3B8}
 .ba-before b{color:#6F6A62}
 .ba-after b{color:#F4F1EA}
-.ba-after span{border-top:2px solid #B04A5A;padding-top:13px;color:#C9C3B8}
-.ba-arrow{align-self:center;padding-bottom:40px;font-size:clamp(28px,3cqi,44px);color:#A49F95}
+.ba-after span{border-top:2px solid #B04A5A;padding-top:13px;color:#F4F1EA}
+.ba-arrow{margin-bottom:calc(34px + 1.5 * var(--ba-lbl) + (.85 * var(--ba-fs) - var(--ba-arw)) / 2);font-size:var(--ba-arw);line-height:1;color:#A49F95}
 .res-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5cqi,80px);margin-top:clamp(56px,6cqi,88px)}
 .res-text p{margin:0;font-size:18px;line-height:1.65;color:#C9C3B8}
 .res-text p.lead{font-size:clamp(20px,1.9cqi,26px);line-height:1.35;font-weight:500;letter-spacing:-.015em;color:#F4F1EA}
@@ -252,8 +257,7 @@ body{margin:0}
   .flow{grid-template-columns:1fr;row-gap:36px}
   .flow li:not(:last-child)::after{display:none}
   .safe-steps{grid-template-columns:1fr;row-gap:20px}
-  .ba{grid-template-columns:1fr;row-gap:32px}
-  .ba-item b{font-size:clamp(48px,17cqi,72px)}
+  .ba{--ba-fs:clamp(44px,13cqi,64px);grid-template-columns:minmax(0,max-content);row-gap:32px}
   .ba-arrow{display:none}
   .res-text{grid-template-columns:1fr;row-gap:24px}
   .close-nav{flex-direction:column;align-items:flex-start}
