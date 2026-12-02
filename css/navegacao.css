@@ -8,10 +8,16 @@
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 /* Destinos de âncora param abaixo do cabeçalho fixo (76px) */
 [id]{scroll-margin-top:76px}
-#topo{scroll-margin-top:0}
+#topo,#top{scroll-margin-top:0}
 /* Fundo da página igual ao rodapé: no Safari/iOS a área atrás da barra inferior
    e o "elástico" da rolagem mostram o fundo do html, que por padrão é branco. */
 html{background:#171715;transition:background-color .45s cubic-bezier(.22,.7,.2,1)}
 html:has(.site.is-dark){background:#0A0A09}
 /* <picture> só escolhe o arquivo (WebP ou original); o layout continua sendo o do <img> */
 picture{display:contents}
+/* Seletor de idioma (PT | EN) — fica no cabeçalho, ao lado do botão de tema, em todas as larguras */
+.lang{display:inline-flex;align-items:center;margin-right:2px;font-size:13px;font-weight:600;letter-spacing:.06em}
+.lang a{display:inline-grid;place-items:center;min-width:30px;min-height:44px;padding:0 4px;color:var(--muted);transition:color .2s var(--ease)}
+.lang a:hover{color:var(--ink)}
+.lang a[aria-current]{color:var(--ink)}
+.lang-sep{width:1px;height:12px;background:var(--rule-strong)}

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>AI-Powered NPS Analysis — Evelyn Souza</title>
+<meta name="description" content="Toro Investimentos case study: how I turned the manual tagging of NPS comments into an AI workflow (Google AI Studio, Claude, and NotebookLM), cutting operational effort and expanding voice-of-the-customer analysis.">
+<meta name="author" content="Evelyn Souza">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://evelynsouza.design/en/case-nps-ai">
+<link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/case-nps-com-ia">
+<link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/case-nps-ai">
+<link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/case-nps-com-ia">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:site_name" content="Evelyn Souza">
+<meta property="og:title" content="AI-powered NPS analysis">
+<meta property="og:description" content="From manually tagging customer feedback to an AI-assisted analysis workflow.">
+<meta property="og:url" content="https://evelynsouza.design/en/case-nps-ai">
+<meta property="og:image" content="https://evelynsouza.design/assets/images/nps-hero-fluxo.png">
+<meta property="og:image:width" content="1919">
+<meta property="og:image:height" content="820">
+<meta property="og:image:alt" content="NPS analysis workflow using Google AI Studio, Claude, and NotebookLM.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "AI-powered NPS analysis: automating NPS feedback tagging",
+  "description": "From manually tagging customer feedback to an AI-assisted analysis workflow.",
+  "image": "https://evelynsouza.design/assets/images/nps-hero-fluxo.png",
+  "url": "https://evelynsouza.design/en/case-nps-ai",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "@id": "https://evelynsouza.design/#person", "name": "Evelyn Souza", "url": "https://evelynsouza.design/" },
+  "isPartOf": { "@id": "https://evelynsouza.design/#website" }
+}
+</script>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/navegacao.css?v=20261202">
+<link rel="stylesheet" href="../css/case-nps-com-ia.css?v=20261202">
+</head>
+<body>
+<div class="shell">
+<div class="site" id="top">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="/en/"><span class="brand-name">Evelyn Souza</span><span class="brand-sep" aria-hidden="true"></span><span class="brand-role">UX Specialist &amp; Product Designer</span></a>
+      <div class="nav-wrap">
+        <nav class="nav" id="menu" aria-label="Main">
+          <a href="/en/" aria-current="true" data-click="go-projects">Projects</a>
+          <a href="about" data-click="close-menu">About</a>
+          <a href="#contact" data-click="close-menu">Contact</a>
+        </nav>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <div class="lang" role="group" aria-label="Language"><a href="/case-nps-com-ia" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a><span class="lang-sep" aria-hidden="true"></span><a href="/en/case-nps-ai" lang="en" hreflang="en" title="English" aria-current="true">EN</a></div>
+        <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false" data-click="toggle-theme">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>
+        </button>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-click="toggle-menu"><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- Cover -->
+    <header class="wrap" aria-labelledby="case-title">
+      <a class="back intro" href="/en/"><span class="arr" aria-hidden="true">←</span> All projects</a>
+      <div class="grid open">
+        <p class="eyebrow intro intro-2" style="grid-column: 1 / -1"><span class="n">Case 01</span><span>Toro Investimentos / Santander Corretora</span><span>NPS automation</span></p>
+        <h1 id="case-title" class="open-title intro intro-2">AI-powered NPS analysis</h1>
+        <p class="open-sub intro intro-3">I turned a manual, recurring feedback-tagging process into an AI-assisted workflow, reducing operational effort and opening up new ways to analyze the voice of the customer.</p>
+      </div>
+      <div class="cover is-flow intro intro-4">
+        <picture><source type="image/webp" srcset="../assets/images/webp/nps-hero-fluxo-480.webp 480w, ../assets/images/webp/nps-hero-fluxo-800.webp 800w, ../assets/images/webp/nps-hero-fluxo-1200.webp 1200w, ../assets/images/webp/nps-hero-fluxo-1600.webp 1600w, ../assets/images/webp/nps-hero-fluxo-1919.webp 1919w" sizes="(max-width: 1440px) 96vw, 1320px"><img src="../assets/images/nps-hero-fluxo.png" alt="NPS analysis workflow: customer comments go into Google AI Studio, which classifies them by group, category, and sentiment; Claude analyzes patterns and generates insights; NotebookLM consolidates the voice-of-the-customer knowledge base. On the right, sample classifications by Group, Category, and Sentiment, with illustrative percentages." width="1919" height="820" fetchpriority="high"></picture>
+      </div>
+      <p class="cap intro intro-4">Illustration of the workflow. The comments and percentages shown are sample data.</p>
+    </header>
+
+    <!-- 01 Context and problem -->
+    <section class="wrap sec" aria-labelledby="ctx-title">
+      <hr class="sec-rule">
+      <div class="grid">
+        <div class="prob-text reveal">
+          <p class="eyebrow"><span class="n">01</span><span>Context and problem</span></p>
+          <h2 id="ctx-title" class="h2">Too much time tagging. Too little time analyzing.</h2>
+          <p class="lede">Every week, NPS comments had to be read and tagged by hand before any analysis could begin.</p>
+          <span class="label">Manual tagging</span>
+          <ol class="numlist">
+            <li><span class="idx">01</span><span>Reading and tagging done 100% by hand.</span></li>
+            <li><span class="idx">02</span><span>A weekly, repetitive process.</span></li>
+            <li><span class="idx">03</span><span>Hard to keep the routine up to date.</span></li>
+          </ol>
+        </div>
+        <div class="prob-nums reveal">
+          <div class="num"><b>~380</b><span>comments per week</span></div>
+          <div class="num"><b>~4h</b><span>per week spent tagging</span></div>
+        </div>
+      </div>
+      <figure class="shot wide-shot reveal">
+        <picture><source type="image/webp" srcset="../assets/images/webp/nps-planilha-manual-480.webp 480w, ../assets/images/webp/nps-planilha-manual-800.webp 800w, ../assets/images/webp/nps-planilha-manual-1200.webp 1200w, ../assets/images/webp/nps-planilha-manual-1373.webp 1373w" sizes="(max-width: 1440px) 96vw, 1320px"><img src="../assets/images/nps-planilha-manual.jpg" width="1373" height="744" alt="Spreadsheet of NPS comments tagged by hand in the Group and Category columns. Customer comments are blurred." loading="lazy"></picture>
+        <figcaption class="cap">Example of manually tagged comments (in Portuguese).</figcaption>
+      </figure>
+    </section>
+
+    <!-- 02 Solution and experimentation -->
+    <section class="wrap sec" aria-labelledby="sol-title">
+      <hr class="sec-rule">
+      <div class="grid">
+        <div class="sol-head reveal">
+          <p class="eyebrow"><span class="n">02</span><span>Solution and experimentation</span></p>
+          <h2 id="sol-title" class="h2">From manual tagging to an AI workflow.</h2>
+          <p class="lede">The idea was to automate NPS tagging with Google AI Studio, using a CSV file as input. The AI reads, interprets, and classifies each comment by:</p>
+          <ul class="classes" aria-label="Classifications">
+            <li>Group</li>
+            <li>Category</li>
+            <li>Sentiment</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid prompt">
+        <figure class="shot prompt-shot panel reveal">
+          <picture><source type="image/webp" srcset="../assets/images/webp/nps-prompt-estruturado-480.webp 480w, ../assets/images/webp/nps-prompt-estruturado-800.webp 800w, ../assets/images/webp/nps-prompt-estruturado-1162.webp 1162w" sizes="(max-width: 960px) 86vw, (max-width: 1440px) 32vw, 460px"><img src="../assets/images/nps-prompt-estruturado.jpg" width="1162" height="920" alt="Excerpt of the structured prompt, showing the Context and Goal sections. The text is blurred." loading="lazy"></picture>
+        </figure>
+        <div class="prompt-text reveal">
+          <span class="label">The prompt</span>
+          <h3 class="h3">The AI has to be trained, and the prompt is that training.</h3>
+          <dl class="deflist">
+            <div><dt>Context</dt><dd>Who the AI is, what the product is, and what the project aims to achieve.</dd></div>
+            <div><dt>Goal</dt><dd>Exactly what the AI should classify and how it should return the results.</dd></div>
+            <div><dt>Rules</dt><dd>Boundaries, constraints, and how to handle ambiguous cases.</dd></div>
+            <div><dt>Examples</dt><dd>Real samples of correct classifications to calibrate the output.</dd></div>
+          </dl>
+          <p class="note">More context = better results.</p>
+        </div>
+      </div>
+
+      <div class="grid iter">
+        <div class="iter-text reveal">
+          <span class="label">Refinement process</span>
+          <h3 class="h3">Iterations</h3>
+          <p class="lede">The first results weren't consistent. The prompt went through several rounds of testing and tuning until the classifications became coherent.</p>
+        </div>
+        <div class="iter-shots panel reveal">
+          <figure>
+            <picture><source type="image/webp" srcset="../assets/images/webp/nps-primeiro-prompt-480.webp 480w, ../assets/images/webp/nps-primeiro-prompt-800.webp 800w, ../assets/images/webp/nps-primeiro-prompt-1159.webp 1159w" sizes="(max-width: 600px) 80vw, (max-width: 960px) 42vw, 330px"><img src="../assets/images/nps-primeiro-prompt.jpg" width="1159" height="1263" alt="First prompt sent, asking for help classifying an NPS spreadsheet into Groups and Categories, followed by the list of groups. The text is blurred." loading="lazy"></picture>
+            <figcaption class="cap">The first prompt.</figcaption>
+          </figure>
+          <figure>
+            <picture><source type="image/webp" srcset="../assets/images/webp/nps-resultados-aleatorios-480.webp 480w, ../assets/images/webp/nps-resultados-aleatorios-800.webp 800w, ../assets/images/webp/nps-resultados-aleatorios-1188.webp 1188w" sizes="(max-width: 600px) 80vw, (max-width: 960px) 42vw, 330px"><img src="../assets/images/nps-resultados-aleatorios.jpg" width="1188" height="1309" alt="Spreadsheet returned in the first attempts, with columns filled in at random. The content is blurred." loading="lazy"></picture>
+            <figcaption class="cap">Early results, with fields filled in at random.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Evolution -->
+    <section class="wrap sec" aria-labelledby="evo-title">
+      <hr class="sec-rule">
+      <div class="grid">
+        <div class="evo-head reveal">
+          <p class="eyebrow"><span class="n">03</span><span>Evolution</span></p>
+          <h2 id="evo-title" class="h2">Tagging was just the beginning.</h2>
+          <p class="lede">Once tagging was automated, the workflow gained new stages. Each tool took on a specific role, from organizing comments to making the data accessible.</p>
+        </div>
+      </div>
+      <ol class="flow">
+        <li class="reveal">
+          <span class="label">01 · Classification</span>
+          <h3>Google AI Studio</h3>
+          <p>Classifies comments by group, category, and sentiment.</p>
+        </li>
+        <li class="reveal">
+          <span class="label">02 · Analysis</span>
+          <h3>Claude</h3>
+          <p>Takes the analysis further: identifies patterns and trends, pulls together the key insights, and suggests actions for each category.</p>
+        </li>
+        <li class="reveal">
+          <span class="label">03 · Data access</span>
+          <h3>NotebookLM</h3>
+          <p>Consolidates the reports into an interactive knowledge base where designers, PMs, and stakeholders can ask questions and get answers grounded in what users actually said.</p>
+        </li>
+      </ol>
+      <p class="note evo-note reveal">The analysis prompt is tailored to each type of analysis: the more context it has about the product and the goal of the analysis, the better and more actionable the insights.</p>
+
+      <div class="safe reveal">
+        <div class="safe-text">
+          <span class="label">Data security</span>
+          <h3>Sensitive information is removed before any file is sent to AI tools.</h3>
+          <p>This process applies to both Google AI Studio and Claude.</p>
+        </div>
+        <ol class="safe-steps">
+          <li><span class="idx">01</span><b>Raw data</b><span class="d">Original file with every field.</span></li>
+          <li><span class="idx">02</span><b>Sensitive data removed</b><span class="d">Anything that could identify the customer.</span></li>
+          <li><span class="idx">03</span><b>Clean file</b><span class="d">Only the score, classification, and comment remain.</span></li>
+          <li><span class="idx">04</span><b>Upload to AI</b><span class="d">No personal data.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 04 Results -->
+    <section class="res-band" aria-labelledby="res-title">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow"><span class="n">04</span><span>Results</span></p>
+          <h2 id="res-title" class="h2">Less operational effort. More room for insights.</h2>
+        </div>
+        <div class="ba reveal">
+          <p class="ba-item ba-before"><b>~4h</b><span>Before, per week</span></p>
+          <span class="ba-arrow" aria-hidden="true">→</span>
+          <p class="ba-item ba-after"><b>~5–10 min</b><span>With AI, per week</span></p>
+        </div>
+        <div class="res-text reveal">
+          <p class="lead">Tagging became automatic, with a significant reduction in manual effort.</p>
+          <p>With less time spent tagging, there's more room to dig deeper into the voice of the customer and support product decisions with richer context.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case study navigation -->
+    <section class="wrap endnav" aria-label="Case study navigation">
+      <nav class="close-nav reveal" aria-label="Case study navigation">
+        <a class="home-link" href="/en/"><span class="arr" aria-hidden="true">←</span> Back to home</a>
+        <a class="next" href="case-stock-trading">
+          <span class="eyebrow">Next case study</span>
+          <span class="next-title"><span class="u">Evolving the stock trading experience</span><span class="arr" aria-hidden="true">→</span></span>
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <footer id="contact" class="foot" aria-label="Contact">
+    <div class="wrap foot-in">
+      <span>© 2026 Evelyn Souza</span>
+      <div class="foot-links">
+        <a href="mailto:evelynsouzalves@gmail.com">Email <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/evelynsalves" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+</div>
+</div>
+<script src="../js/main.js?v=20261202"></script>
+</body>
+</html>

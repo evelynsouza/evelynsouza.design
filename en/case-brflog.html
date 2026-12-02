@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<title>BRFLOG: Logistics Monitoring — Evelyn Souza</title>
+<meta name="description" content="BRF case study: a web platform for trip monitoring and anomaly management, paired with a mobile app for drivers, bringing distinct logistics operations together in one integrated experience.">
+<meta name="author" content="Evelyn Souza">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://evelynsouza.design/en/case-brflog">
+<link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/case-brflog">
+<link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/case-brflog">
+<link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/case-brflog">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:site_name" content="Evelyn Souza">
+<meta property="og:title" content="BRFLOG">
+<meta property="og:description" content="Bringing distinct logistics operations together in one integrated experience.">
+<meta property="og:url" content="https://evelynsouza.design/en/case-brflog">
+<meta property="og:image" content="https://evelynsouza.design/assets/images/brflog-capa.png">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="BRFLOG web platform and driver app.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "BRFLOG — logistics monitoring",
+  "description": "Bringing distinct logistics operations together in one integrated experience.",
+  "image": "https://evelynsouza.design/assets/images/brflog-capa.png",
+  "url": "https://evelynsouza.design/en/case-brflog",
+  "inLanguage": "en",
+  "author": { "@type": "Person", "@id": "https://evelynsouza.design/#person", "name": "Evelyn Souza", "url": "https://evelynsouza.design/" },
+  "isPartOf": { "@id": "https://evelynsouza.design/#website" }
+}
+</script>
+<link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/navegacao.css?v=20261202">
+<link rel="stylesheet" href="../css/case-brflog.css?v=20261202">
+</head>
+<body>
+<div class="shell">
+<div class="site" id="top">
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="/en/"><span class="brand-name">Evelyn Souza</span><span class="brand-sep" aria-hidden="true"></span><span class="brand-role">UX Specialist &amp; Product Designer</span></a>
+      <div class="nav-wrap">
+        <nav class="nav" id="menu" aria-label="Main">
+          <a href="/en/" aria-current="true" data-click="go-projects">Projects</a>
+          <a href="about" data-click="close-menu">About</a>
+          <a href="#contact" data-click="close-menu">Contact</a>
+        </nav>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <div class="lang" role="group" aria-label="Language"><a href="/case-brflog" lang="pt-BR" hreflang="pt-BR" title="Português">PT</a><span class="lang-sep" aria-hidden="true"></span><a href="/en/case-brflog" lang="en" hreflang="en" title="English" aria-current="true">EN</a></div>
+        <button class="theme-btn" type="button" aria-label="Dark mode" aria-pressed="false" data-click="toggle-theme">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>
+        </button>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-click="toggle-menu"><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="content">
+    <!-- Cover -->
+    <header class="wrap" aria-labelledby="case-title">
+      <a class="back intro" href="/en/"><span class="arr" aria-hidden="true">←</span> All projects</a>
+      <div class="grid open">
+        <p class="eyebrow intro intro-2" style="grid-column: 1 / -1"><span class="n">Case 03</span><span>Tivit BRF</span><span>Logistics monitoring</span></p>
+        <h1 id="case-title" class="open-title is-brand intro intro-2">BRFLOG</h1>
+        <p class="open-sub intro intro-3">Bringing distinct logistics operations together in one integrated experience.</p>
+        <p class="open-q intro intro-3">A web platform for trip monitoring and anomaly management, complemented by a mobile app that supports drivers throughout their journey.</p>
+      </div>
+      <dl class="meta intro intro-4">
+        <div><dt>My role</dt><dd>UX/Product Designer</dd></div>
+        <div><dt>Scope</dt><dd>Discovery, research, personas, information architecture, journeys, prototyping, and usability testing.</dd></div>
+        <div><dt>Team</dt><dd>Design, Product, and Engineering, in collaboration with business stakeholders.</dd></div>
+      </dl>
+      <div class="hero-slot intro intro-4">
+        <figure class="slot " data-slot="brf-hero">
+            <picture><source type="image/webp" srcset="../assets/images/webp/brflog-capa-480.webp 480w, ../assets/images/webp/brflog-capa-800.webp 800w, ../assets/images/webp/brflog-capa-1200.webp 1200w, ../assets/images/webp/brflog-capa-1672.webp 1672w" sizes="(max-width: 1440px) 96vw, 1320px"><img class="slot-img" src="../assets/images/brflog-capa.png" width="1672" height="941" alt="BRFLOG mockup: a laptop showing the Monitoring screen of the web platform, with the trip list, stages, temperature, and tracking, and a smartphone in the foreground showing the driver app with status and the delivery list." fetchpriority="high"></picture>
+          </figure>
+      </div>
+    </header>
+
+    <!-- 01 The challenge -->
+    <section class="wrap sec" aria-labelledby="ch-title">
+      <hr class="sec-rule">
+      <div class="grid">
+        <div class="ch-head reveal">
+          <p class="eyebrow"><span class="n">01</span><span>The challenge</span></p>
+          <h2 id="ch-title" class="h2 ch-title" style="width: 1252px">Four operations. <span class="accent">Different needs</span>. One shared goal.</h2>
+        </div>
+        <div class="ch-a prose reveal">
+          <h3 class="ch-sub">From production to distribution, every context is different.</h3>
+          <p>The project covered four operations: primary distribution, secondary distribution, agribusiness, and commodities.</p>
+          <p>Each one had its own processes, stages, and tracking needs, all of which had to be taken into account when building the solution.</p>
+        </div>
+        <div class="ch-b prose reveal">
+          <h3 class="ch-sub">How do you bring these operations together in a single monitoring view?</h3>
+          <p>The challenge was to consolidate trip tracking into one platform, giving visibility into transport stages, transit times, temperature, vehicle location, and potential anomalies.</p>
+          <p>Beyond web-based monitoring, we also had to design for the drivers' mobile experience.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Discovery -->
+    <section class="wrap sec" aria-labelledby="disc-title">
+      <hr class="sec-rule">
+      <div class="grid">
+        <div class="disc-head reveal">
+          <p class="eyebrow"><span class="n">02</span><span>Discovery</span></p>
+          <h2 id="disc-title" class="h2 is-wide">Before designing the solution, we needed to understand how the operation worked.</h2>
+        </div>
+        <div class="disc-text prose reveal">
+          <p class="lead">I led discovery to understand user needs, existing processes, and the specifics of each logistics operation.</p>
+          <p>Needs varied by context. People tracking transfers between facilities had different needs from those monitoring customer deliveries or agribusiness operations.</p>
+          <p>Discovery helped build a broader understanding of the operation and identify which information had to be available to support trip tracking.</p>
+        </div>
+        <div class="disc-fig reveal">
+          <figure class="artifact" data-slot="brf-discovery">
+            <picture><source type="image/webp" srcset="../assets/images/webp/brflog-workshop-discovery-480.webp 480w, ../assets/images/webp/brflog-workshop-discovery-800.webp 800w, ../assets/images/webp/brflog-workshop-discovery-1200.webp 1200w, ../assets/images/webp/brflog-workshop-discovery-1536.webp 1536w" sizes="(max-width: 960px) 87vw, (max-width: 1440px) 42vw, 600px"><img class="artifact-img" src="../assets/images/brflog-workshop-discovery.png" alt="Discovery workshop board with five activities: Dark side and Bright side, with sticky notes organized by importance and impact; Metrics, with indicators for each operation (Grains, Agro, Primary, Distribution, and IT); Cause and effect, with a root cause analysis; and Sketches for each logistics operation." width="1536" height="1024" loading="lazy"></picture>
+            <figcaption class="artifact-cap"><strong>Discovery workshop</strong><span>Mapping challenges, metrics, and processes across the logistics operations.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Personas -->
+    <section class="wrap sec" aria-labelledby="per-title">
+      <hr class="sec-rule">
+      <div class="grid">
+        <div class="per-head reveal">
+          <p class="eyebrow"><span class="n">03</span><span>Mapping and defining personas</span></p>
+          <h2 id="per-title" class="h2 is-wide">Understanding who used the product and which decisions they needed to make.</h2>
+        </div>
+        <div class="per-text prose reveal">
+          <p class="lead">With so many teams, responsibilities, and processes involved, understanding users was essential to shaping the solution.</p>
+          <p>Mapping and defining personas helped organize the profiles involved, along with their responsibilities and needs, and identify the information that mattered in each context of use.</p>
+          <p class="per-aside note">This analysis highlighted the relationship between the people monitoring trips and the people in the field carrying out the deliveries, two perspectives the product experience had to account for.</p>
+        </div>
+        <div class="per-fig reveal">
+          <figure class="artifact" data-slot="brf-personas">
+            <picture><source type="image/webp" srcset="../assets/images/webp/brflog-personas-480.webp 480w, ../assets/images/webp/brflog-personas-800.webp 800w, ../assets/images/webp/brflog-personas-1200.webp 1200w, ../assets/images/webp/brflog-personas-1672.webp 1672w" sizes="(max-width: 960px) 87vw, (max-width: 1440px) 42vw, 600px"><img class="artifact-img" src="../assets/images/brflog-personas.png" alt="Project personas. In front, the Driver and the Delivery Assistant, with their activities, main pain points, and usability issues; behind them, the Transportation Assistant and Logistics Monitoring Assistant personas." width="1672" height="941" loading="lazy"></picture>
+            <figcaption class="artifact-cap"><strong style="font-weight: 400">Personas</strong></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Information architecture and flows -->
+    <section class="wrap sec" aria-labelledby="ia-title">
+      <hr class="sec-rule">
+      <div class="grid">
+        <div class="ia-head reveal">
+          <p class="eyebrow"><span class="n">04</span><span>Information architecture and flows</span></p>
+          <h2 id="ia-title" class="h2 is-wide">An integrated experience, with room for each operation's specifics.</h2>
+        </div>
+        <div class="ia-lead prose reveal">
+          <p class="lead">Building on what we learned about users and processes, I worked on the information architecture, journeys, and navigation flows together with the cross-functional team.</p>
+        </div>
+        <div class="ia-a prose reveal">
+          <p>One of the challenges was organizing the product's complexity into an understandable structure, accounting for shared areas as well as the features and information specific to each operation.</p>
+        </div>
+        <div class="ia-b prose reveal">
+          <p>The architecture had to balance these two levels, so users could find the information and features relevant to their work context.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transition: the two parts of the solution -->
+    <section class="fronts" aria-label="The two parts of the solution">
+      <div class="wrap fronts-grid">
+        <div class="front reveal">
+          <span class="label">Web platform</span>
+          <h3>Operations monitoring</h3>
+          <p>An interface to look up trips, follow their progress, view transport details, and identify and resolve anomalies.</p>
+        </div>
+        <div class="front reveal">
+          <span class="label">Mobile app</span>
+          <h3>Driver journey</h3>
+          <p>An experience for checking delivery information and completing the required actions throughout the trip.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Design and prototyping -->
+    <section class="wrap sec" aria-labelledby="dp-title">
+      <div class="grid">
+        <div class="dp-head reveal">
+          <p class="eyebrow"><span class="n">05</span><span>Design and prototyping</span></p>
+          <h2 id="dp-title" class="h2 is-wide">Turning the architecture into concrete experiences.</h2>
+        </div>
+        <div class="dp-intro prose reveal">
+          <p class="lead">Based on the architecture and flows we had defined, we designed the web and mobile interfaces around the needs of each context of use.</p>
+        </div>
+        <div class="dp-web prose reveal">
+          <p>On the web platform, the experience supported different levels of detail, from an overview of all trips down to the specifics of each shipment. The product also included an anomaly dashboard, with details on each incident and tools to support its resolution.</p>
+        </div>
+      </div>
+      <div class="dp-main reveal">
+        <figure class="slot" data-slot="brf-monitoramento">
+          <picture><source type="image/webp" srcset="../assets/images/webp/brflog-plataforma-web-480.webp 480w, ../assets/images/webp/brflog-plataforma-web-800.webp 800w, ../assets/images/webp/brflog-plataforma-web-1200.webp 1200w, ../assets/images/webp/brflog-plataforma-web-1672.webp 1672w" sizes="(max-width: 1440px) 96vw, 1320px"><img class="slot-img" src="../assets/images/brflog-plataforma-web.png" alt="Three screens of the BRFLOG web platform: Monitoring, with the trip list; trip details, with transport data, status, and a route map; and the Anomaly Dashboard, with incidents ranked by priority." width="1672" height="941" loading="lazy"></picture>
+          <figcaption class="cap">Monitoring dashboard</figcaption>
+        </figure>
+      </div>
+      <div class="grid dp-pair">
+      </div>
+      <div class="grid dp-app">
+        <div class="prose reveal">
+          <p>In the app, the flows covered access to the trip and delivery details, including route, map, status, and transport data.</p>
+        </div>
+        <figure class="slot reveal" data-slot="brf-aplicativo">
+          <picture><source type="image/webp" srcset="../assets/images/webp/brflog-app-motorista-480.webp 480w, ../assets/images/webp/brflog-app-motorista-800.webp 800w, ../assets/images/webp/brflog-app-motorista-1200.webp 1200w, ../assets/images/webp/brflog-app-motorista-1671.webp 1671w" sizes="(max-width: 960px) 90vw, (max-width: 1440px) 52vw, 760px"><img class="slot-img" src="../assets/images/brflog-app-motorista.png" alt="Three screens of the driver app: home with status and the delivery list; delivery details with a summary and invoices; and confirmation that a full return was submitted." width="1671" height="941" loading="lazy"></picture>
+          <figcaption class="cap">Driver app</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06 Usability testing -->
+    <section class="wrap sec" aria-labelledby="ut-title">
+      <hr class="sec-rule">
+      <div class="grid">
+        <div class="ut-text reveal">
+          <p class="eyebrow"><span class="n">06</span><span>Usability testing</span></p>
+          <h2 id="ut-title" class="h2">Validating how well the interface was understood, and where it could improve.</h2>
+          <div class="prose">
+            <p class="lead">I ran usability tests to evaluate the proposed experience and identify usability issues.</p>
+            <p>The tests revealed opportunities to make information and actions easier to understand, including how priorities were interpreted on the anomaly dashboard.</p>
+            <p>Testing let us check design decisions against how users actually interpreted and used the interface, and pinpoint what could cause confusion on the job.</p>
+          </div>
+        </div>
+        <div class="ut-fig reveal">
+          <figure class="slot" data-slot="brf-testes-usabilidade">
+            <picture><source type="image/webp" srcset="../assets/images/webp/brflog-testes-maze-480.webp 480w, ../assets/images/webp/brflog-testes-maze-800.webp 800w, ../assets/images/webp/brflog-testes-maze-1122.webp 1122w" sizes="(max-width: 960px) 90vw, (max-width: 1440px) 37vw, 530px"><img class="slot-img" src="../assets/images/brflog-testes-maze.png" alt="Three prototype screens tested in Maze with click heatmaps overlaid: Monitoring, the Anomaly Dashboard, and trip details with the anomalies tab, showing where participants clicked most." width="1122" height="1402" loading="lazy"></picture>
+            <figcaption class="cap">Usability testing in Maze</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Learnings -->
+    <section class="wrap sec" aria-labelledby="lr-title">
+      <hr class="sec-rule">
+      <div class="reveal">
+        <p class="eyebrow"><span class="n">07</span><span>Learnings</span></p>
+        <h2 id="lr-title" class="lr-title">Designing for complexity means understanding the context before simplifying it<span class="accent">.</span></h2>
+      </div>
+      <div class="grid">
+        <div class="lr-lead prose reveal">
+          <p class="lead">BRFLOG required connecting different processes, users, and needs into one coherent solution.</p>
+        </div>
+        <div class="lr-a prose reveal">
+          <p>The project reinforced how important it is to understand the operation before defining the architecture and interfaces. Consistency doesn't mean treating every context the same way; it means finding shared patterns without losing what is specific to each operation.</p>
+        </div>
+        <div class="lr-b prose reveal">
+          <p>When my involvement ended, BRFLOG was in a pilot phase, with the solution being validated with an initial group of users.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case study navigation -->
+    <section class="wrap endnav" aria-label="Case study navigation">
+      <nav class="close-nav reveal" aria-label="Case study navigation"><a class="home-link" href="/en/"><span class="arr" aria-hidden="true">←</span> Back to home</a>
+        <a class="next" href="case-mais-capital">
+          <span class="eyebrow">Next case study</span>
+          <span class="next-title"><span class="u">+Capital</span><span class="arr" aria-hidden="true">→</span></span>
+        </a>
+      </nav>
+    </section>
+  </main>
+
+  <footer id="contact" class="foot" aria-label="Contact">
+    <div class="wrap foot-in">
+      <span>© 2026 Evelyn Souza</span>
+      <div class="foot-links">
+        <a href="mailto:evelynsouzalves@gmail.com">Email <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/evelynsalves" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </div>
+  </footer>
+</div>
+</div>
+<script src="../js/main.js?v=20261202"></script>
+</body>
+</html>

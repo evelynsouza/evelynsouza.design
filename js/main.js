@@ -12,6 +12,9 @@
   var site = document.querySelector('.site');
   if (!site) return;
 
+  // Idioma da página (pt-BR por padrão; páginas em /en/ usam lang="en")
+  var isEN = /^en\b/i.test(document.documentElement.getAttribute('lang') || '');
+
   /* ---------- Tema ---------- */
   function readTheme() {
     try {
@@ -56,7 +59,7 @@
     var toast = btn.parentNode.querySelector('.copy-toast');
     function done() {
       if (!toast) return;
-      toast.textContent = 'E-mail copiado';
+      toast.textContent = isEN ? 'Email copied' : 'E-mail copiado';
       toast.classList.add('is-on');
       clearTimeout(toastTimer);
       toastTimer = setTimeout(function () {
@@ -124,11 +127,12 @@
   });
 
   /* ---------- Chegada na seção Projetos (página inicial) ---------- */
-  var projetos = document.getElementById('projetos');
+  // PT usa o id "projetos"; EN usa "projects"
+  var projetos = document.getElementById('projetos') || document.getElementById('projects');
   if (projetos) {
     var goto = null;
     try { goto = window.sessionStorage.getItem(GOTO_KEY); window.sessionStorage.removeItem(GOTO_KEY); } catch (e) {}
-    if (goto === 'projetos' || window.location.hash === '#projetos') {
+    if (goto === 'projetos' || window.location.hash === '#' + projetos.id) {
       projetos.scrollIntoView({ behavior: 'instant', block: 'start' });
     }
   }

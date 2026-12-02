@@ -1,33 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Português (padrão) -->
   <url>
     <loc>https://evelynsouza.design/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/"/>
   </url>
   <url>
     <loc>https://evelynsouza.design/sobre</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/sobre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/sobre"/>
   </url>
   <url>
     <loc>https://evelynsouza.design/case-nps-com-ia</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/case-nps-com-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/case-nps-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/case-nps-com-ia"/>
   </url>
   <url>
     <loc>https://evelynsouza.design/case-bolsa</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/case-bolsa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/case-stock-trading"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/case-bolsa"/>
   </url>
   <url>
     <loc>https://evelynsouza.design/case-brflog</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/case-brflog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/case-brflog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/case-brflog"/>
   </url>
   <url>
     <loc>https://evelynsouza.design/case-mais-capital</loc>
-    <lastmod>2026-10-18</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/case-mais-capital"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/case-mais-capital"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/case-mais-capital"/>
+  </url>
+  <!-- English -->
+  <url>
+    <loc>https://evelynsouza.design/en/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/"/>
+  </url>
+  <url>
+    <loc>https://evelynsouza.design/en/about</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/sobre"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/sobre"/>
+  </url>
+  <url>
+    <loc>https://evelynsouza.design/en/case-nps-ai</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/case-nps-com-ia"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/case-nps-ai"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/case-nps-com-ia"/>
+  </url>
+  <url>
+    <loc>https://evelynsouza.design/en/case-stock-trading</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/case-bolsa"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/case-stock-trading"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/case-bolsa"/>
+  </url>
+  <url>
+    <loc>https://evelynsouza.design/en/case-brflog</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/case-brflog"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/case-brflog"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/case-brflog"/>
+  </url>
+  <url>
+    <loc>https://evelynsouza.design/en/case-mais-capital</loc>
+    <lastmod>2026-12-02</lastmod>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://evelynsouza.design/case-mais-capital"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://evelynsouza.design/en/case-mais-capital"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://evelynsouza.design/case-mais-capital"/>
   </url>
 </urlset>
