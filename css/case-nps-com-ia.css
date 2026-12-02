@@ -103,6 +103,12 @@ body{margin:0}
 .panel .cap{color:#5E5952} /* o painel é sempre claro: legenda escura nos dois temas */
 .panel img{display:block;width:100%;height:auto;border-radius:4px}
 
+/* ---------- Minha atuação ---------- */
+.role{padding-top:clamp(48px,5cqi,80px)}
+.role-in{padding-top:20px;border-top:1px solid var(--rule)}
+.role-label{grid-column:1/span 3;margin:0;color:var(--accent-ink)}
+.role-text{grid-column:4/-1;max-width:62ch;margin:0;font-size:clamp(19px,1.7cqi,24px);line-height:1.5;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+
 /* ---------- 01 Contexto e problema ---------- */
 .prob-text{grid-column:1/span 6}
 .prob-text > .lede{margin-top:24px}
@@ -214,6 +220,8 @@ body{margin:0}
 /* ---------- Tablet ---------- */
 @container site (max-width:960px){
   .open-sub{grid-column:1/-1}
+  .role-label,.role-text{grid-column:1/-1}
+  .role-text{margin-top:14px}
   .prob-text,.prob-nums,.sol-head,.prompt-shot,.prompt-text,.iter-text,.iter-shots,.evo-head{grid-column:1/-1}
   .prompt-text,.iter-shots{margin-top:clamp(40px,5cqi,56px)}
   .safe{grid-template-columns:1fr}

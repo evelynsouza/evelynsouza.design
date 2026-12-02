@@ -15,9 +15,36 @@ html{background:#171715;transition:background-color .45s cubic-bezier(.22,.7,.2,
 html:has(.site.is-dark){background:#0A0A09}
 /* <picture> só escolhe o arquivo (WebP ou original); o layout continua sendo o do <img> */
 picture{display:contents}
-/* Seletor de idioma (PT | EN) — fica no cabeçalho, ao lado do botão de tema, em todas as larguras */
-.lang{display:inline-flex;align-items:center;margin-right:2px;font-size:13px;font-weight:600;letter-spacing:.06em}
-.lang a{display:inline-grid;place-items:center;min-width:30px;min-height:44px;padding:0 4px;color:var(--muted);transition:color .2s var(--ease)}
-.lang a:hover{color:var(--ink)}
-.lang a[aria-current]{color:var(--ink)}
-.lang-sep{width:1px;height:12px;background:var(--rule-strong)}
+/* Seletor de idioma (PT EN) — grupo de preferências, junto do botão de tema, em todas as larguras.
+   Ativo: grafite, peso maior e fundo neutro sutil (mesmo tom do hover do botão de tema).
+   Inativo: tom suave, clicável. A área de toque continua com 44px de altura. */
+.lang{display:inline-flex;align-items:center;gap:1px;margin-right:2px;font-size:13px;font-weight:500;letter-spacing:.06em}
+.lang a{position:relative;isolation:isolate;display:inline-grid;place-items:center;min-width:32px;min-height:44px;padding:0 5px;color:var(--muted);transition:color .2s var(--ease)}
+.lang a::before{content:"";position:absolute;inset:9px 0;z-index:-1;border-radius:6px;background:transparent;transition:background-color .2s var(--ease)}
+.site .lang a{color:var(--muted)} /* vence o ".site a{color:inherit}" das folhas de cada página */
+.site .lang a:hover{color:var(--ink)}
+.site .lang a[aria-current]{color:var(--ink);font-weight:700}
+.lang a[aria-current]::before{background:var(--bg-2)}
+/* Celulares: seletor mais compacto para o cabeçalho caber sem invadir a margem lateral */
+@container site (max-width:600px){
+  .lang{gap:0;margin-right:0}
+  .lang a{min-width:30px;padding:0 3px}
+}
+@container site (max-width:380px){
+  .lang a{min-width:26px;padding:0 2px;font-size:12px}
+  .topbar .theme-btn,.topbar .menu-btn{width:40px;height:40px}
+}
+/* Assinatura no rodapé, ao lado do copyright; em telas estreitas vai para a linha de baixo, sem o separador */
+@container site (max-width:960px){
+  .credit{display:block;margin-top:4px}
+  .credit-sep{display:none}
+}
+/* Rodapé dos cases em celulares: E-mail e LinkedIn juntos; "Voltar ao topo" (último link) em linha própria */
+@container site (max-width:600px){
+  .foot-links{flex-basis:100%}
+  .foot-links a:last-child{flex-basis:100%}
+}
+@container site (max-width:350px){
+  .topbar .brand{white-space:normal}
+  .topbar .brand-role{max-width:136px}
+}
