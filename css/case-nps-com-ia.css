@@ -40,14 +40,18 @@ body{margin:0}
 /* No tema escuro o bordô base (#8E3544) fica abaixo de 3:1 como texto; usa o tom claro da paleta */
 .is-dark .accent{color:#B04A5A}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
-.h2{margin:20px 0 0;font-size:clamp(32px,4cqi,60px);line-height:1.08;font-weight:600;letter-spacing:-.04em}
-.lede{margin:0;font-size:18px;line-height:1.65;color:var(--ink-2)}
+.h2{margin:20px 0 0;font-size:clamp(32px,4cqi,60px);line-height:1.08;font-weight:600;letter-spacing:-.04em;text-wrap:balance}
+/* Títulos com duas frases: cada frase é um bloco em linha, então a quebra acontece entre as frases
+   e, quando uma frase não cabe inteira, ela se divide em linhas equilibradas */
+.h2 .s,.h3 .s,.iter-text .lede .s{display:inline-block;text-wrap:balance}
+/* Parágrafos com pretty: as linhas ocupam a largura do container sem deixar uma palavra sozinha na última linha */
+.lede{margin:0;max-width:36em;font-size:18px;line-height:1.65;color:var(--ink-2);text-wrap:pretty}
 .label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sec{padding-top:var(--sec)}
 .sec-rule{display:block;height:1px;margin:0 0 var(--sec-in);border:0;background:var(--rule)}
 .idx{font-size:13px;font-weight:700;color:var(--accent-ink);font-variant-numeric:tabular-nums}
 .numlist{margin:0;padding:0;list-style:none}
-.numlist li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.5}
+.numlist li{display:grid;grid-template-columns:44px minmax(0,1fr);padding:16px 0;border-top:1px solid var(--rule);font-size:17px;line-height:1.5;text-wrap:pretty}
 .numlist li:last-child{border-bottom:1px solid var(--rule)}
 .numlist .idx{padding-top:2px}
 .note{position:relative;margin:0;padding-left:28px;font-size:clamp(18px,1.7cqi,22px);line-height:1.5;font-weight:500;letter-spacing:-.01em}
@@ -92,13 +96,16 @@ body{margin:0}
 .back:hover{color:var(--ink)}
 .back:hover .arr{transform:translateX(-4px)}
 .open{padding-top:clamp(32px,4cqi,64px)}
-.open-title{grid-column:1/-1;margin:20px 0 0;max-width:15ch;font-size:clamp(52px,9cqi,150px);line-height:.94;font-weight:600;letter-spacing:-.055em}
-.open-sub{grid-column:1/span 8;margin:clamp(28px,3.2cqi,52px) 0 0;font-size:clamp(20px,2cqi,28px);line-height:1.25;font-weight:500;letter-spacing:-.02em}
+.open-title{grid-column:1/-1;margin:20px 0 0;max-width:15ch;font-size:clamp(52px,9cqi,150px);line-height:.94;font-weight:600;letter-spacing:-.055em;text-wrap:balance}
+.open-sub{grid-column:1/-1;margin:clamp(28px,3.2cqi,52px) 0 0;font-size:clamp(20px,2cqi,28px);line-height:1.25;font-weight:500;letter-spacing:-.02em;text-wrap:pretty}
+/* EN: 12 colunas, alinhado às bordas da imagem do fluxo (2 linhas). PT: 10 colunas dão 3 linhas sem órfã de 1024 a 1440 */
+html[lang="pt-BR"] .open-sub{grid-column:1/span 10}
+.nw{white-space:nowrap} /* compostos com hífen que não devem quebrar ("AI-powered") */
 .cover{position:relative;margin-top:clamp(36px,4.4cqi,64px);aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#131211}
 .cover img{position:absolute;left:50%;bottom:0;height:92%;width:auto;transform:translateX(-50%)}
 .cover.is-flow{aspect-ratio:1919/820;background:none}
 .cover.is-flow img{position:static;display:block;width:100%;height:100%;object-fit:contain;transform:none}
-.cap{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.cap{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
 .panel{padding:clamp(16px,2.4cqi,36px);border-radius:6px;background:#E8E3D9}
 .panel .cap{color:#5E5952} /* o painel é sempre claro: legenda escura nos dois temas */
 .panel img{display:block;width:100%;height:auto;border-radius:4px}
@@ -106,41 +113,60 @@ body{margin:0}
 /* ---------- Minha atuação ---------- */
 .role{padding-top:clamp(48px,5cqi,80px)}
 .role-in{padding-top:20px;border-top:1px solid var(--rule)}
-.role-label{grid-column:1/span 3;margin:0;color:var(--accent-ink)}
-.role-text{grid-column:4/-1;max-width:62ch;margin:0;font-size:clamp(19px,1.7cqi,24px);line-height:1.5;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.role-label{grid-column:1/-1;margin:0;color:var(--accent-ink)}
+/* Composição vertical: rótulo em cima, parágrafo abaixo alinhado à coluna 1 */
+.role-text{grid-column:1/-1;margin:20px 0 0;font-size:clamp(19px,1.7cqi,24px);line-height:1.5;font-weight:400;letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
+/* Medida em em acompanha a fonte fluida: as quebras ficam iguais de 1024 a 1440 */
+@container site (min-width:961px){
+  .role-text{max-width:45em}
+  html[lang="en"] .role-text{max-width:42em}
+}
 
 /* ---------- 01 Contexto e problema ---------- */
 .prob-text{grid-column:1/span 6}
+/* O título avança uma coluna (7 em vez de 6) para cada frase caber em uma linha;
+   os números ficam alinhados embaixo, então não há colisão */
+.prob-text .h2{width:calc(100% + (100% - 5 * var(--gap)) / 6 + var(--gap))}
 .prob-text > .lede{margin-top:24px}
 .prob-text .label{margin:clamp(32px,3.6cqi,48px) 0 14px;color:var(--accent-ink)}
 .prob-nums{grid-column:8/-1;align-self:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(32px,3.6cqi,48px)}
 .num{padding-top:24px;border-top:1px solid var(--rule)}
 .num b{display:block;font-size:clamp(48px,4.8cqi,80px);line-height:.9;font-weight:600;letter-spacing:-.05em;color:var(--accent);font-variant-numeric:tabular-nums}
 .is-dark .num b{color:#B04A5A}
-.num span{display:block;margin-top:18px;font-size:clamp(17px,1.3cqi,19px);line-height:1.45;color:var(--ink-2)}
+.num span{display:block;margin-top:18px;font-size:clamp(17px,1.3cqi,19px);line-height:1.45;color:var(--ink-2);text-wrap:balance}
 .wide-shot{margin:clamp(56px,6cqi,96px) 0 0}
 
 /* ---------- 02 Solução e experimentação ---------- */
 .sol-head{grid-column:1/span 8}
 .sol-head > .lede{margin-top:24px}
+/* Ledes 02 e 03 no PT: 40em = 2 linhas de ~80 caracteres; no EN ficam em 36em (40em passaria de 85) */
+html[lang="pt-BR"] .sol-head > .lede,html[lang="pt-BR"] .evo-head > .lede{max-width:40em}
 .classes{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 0;padding:0;list-style:none}
 .classes li{padding:8px 16px;border:1px solid var(--rule-strong);border-radius:999px;font-size:15px;font-weight:600}
 .prompt{margin-top:clamp(64px,7cqi,112px);align-items:center}
 .prompt-shot{grid-column:1/span 5}
 .prompt-text{grid-column:7/-1}
-.h3{margin:14px 0 0;font-size:clamp(26px,2.6cqi,38px);line-height:1.1;font-weight:600;letter-spacing:-.03em}
+.h3{margin:14px 0 0;font-size:clamp(26px,2.5cqi,36px);line-height:1.1;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
 .prompt-text > .lede{margin-top:16px}
 .deflist{margin:clamp(28px,3cqi,40px) 0 0;padding:0}
-.deflist div{display:grid;grid-template-columns:minmax(120px,.42fr) minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--rule)}
+/* Coluna dos termos com largura fixa: cabe a palavra mais longa ("Exemplos"/"Examples") e sobra mais espaço para a descrição */
+.deflist div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:18px 0;border-top:1px solid var(--rule)}
 .deflist div:last-child{border-bottom:1px solid var(--rule)}
 .deflist dt{font-size:19px;font-weight:600;letter-spacing:-.015em}
-.deflist dd{margin:0;font-size:16px;line-height:1.55;color:var(--ink-2)}
+.deflist dd{margin:0;font-size:16px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
 .prompt-text .note{margin-top:clamp(28px,3cqi,40px)}
 .iter{margin-top:clamp(72px,8cqi,128px)}
 .iter-text{grid-column:1/span 4}
 .iter-text > .lede{margin-top:16px}
 .iter-shots{grid-column:6/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6cqi,24px);align-items:start}
 .iter-shots figure{margin:0}
+/* Desktop: ritmo entre seções e composição de Iterações */
+@container site (min-width:961px){
+  .role + .sec{padding-top:calc(var(--sec) * .765)} /* parágrafo de Minha atuação → linha: −15% */
+  section[aria-labelledby="evo-title"]{padding-top:calc(var(--sec) * 1.15)} /* painel de Iterações → linha de Ferramentas: +15% */
+  .iter{align-items:center} /* texto centralizado na altura do painel */
+  .iter-text{grid-column:1/span 5;padding-right:calc((100% - 4 * var(--gap)) / 10)} /* 4,5 colunas */
+}
 
 /* ---------- 03 Evolução ---------- */
 .evo-head{grid-column:1/span 8}
@@ -149,30 +175,35 @@ body{margin:0}
 .flow li{position:relative;padding-top:24px;border-top:1px solid var(--rule-strong)}
 .flow li:not(:last-child)::after{content:"→";position:absolute;top:0;right:calc(var(--gap) / -2);transform:translate(50%,-55%);padding:0 6px;background:var(--bg);color:var(--muted);font-size:18px;line-height:1;transition:background-color .45s var(--ease)}
 .flow .label{color:var(--accent-ink)}
-.flow h3{margin:12px 0 0;font-size:clamp(24px,2.4cqi,34px);line-height:1.1;font-weight:600;letter-spacing:-.03em}
-.flow p{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--ink-2)}
-.evo-note{margin-top:clamp(48px,5cqi,72px);max-width:62ch}
-.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,4cqi,64px);margin-top:clamp(64px,7cqi,104px);padding:clamp(28px,3.6cqi,52px);border-radius:6px;background:var(--band);color:#F4F1EA}
+.flow h3{margin:12px 0 0;font-size:clamp(24px,2.4cqi,34px);line-height:1.1;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+.flow p{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.evo-note{margin-top:clamp(48px,5cqi,72px);max-width:36em;text-wrap:pretty}
+html[lang="pt-BR"] .evo-note{max-width:40em} /* 2 linhas, na largura do título da seção */
+/* Texto em cima e os 4 passos numa linha com a largura toda da faixa (mesma lógica do tablet) */
+.safe{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4cqi,64px);margin-top:clamp(64px,7cqi,104px);padding:clamp(28px,3.6cqi,52px);border-radius:6px;background:var(--band);color:#F4F1EA}
+.safe-text{max-width:40em}
 .safe .label{color:#C9A7AD}
-.safe h3{margin:12px 0 0;font-size:clamp(24px,2.4cqi,34px);line-height:1.1;font-weight:600;letter-spacing:-.03em}
-.safe-text p{margin:16px 0 0;font-size:17px;line-height:1.6;color:#C9C3B8}
-.safe-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none;align-self:end}
+.safe h3{margin:12px 0 0;max-width:24ch;font-size:clamp(24px,2.4cqi,34px);line-height:1.1;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+.safe-text p{margin:16px 0 0;font-size:17px;line-height:1.6;color:#C9C3B8;text-wrap:balance}
+.safe-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
 .safe-steps li{padding-top:16px;border-top:1px solid rgba(244,241,234,.22)}
 .safe-steps li:last-child{border-top:2px solid #B04A5A;padding-top:15px}
 .safe-steps .idx{color:#C9A7AD}
-.safe-steps b{display:block;margin-top:10px;font-size:17px;line-height:1.25;font-weight:600}
-.safe-steps span.d{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#A49F95}
+.safe-steps b{display:block;margin-top:10px;font-size:17px;line-height:1.25;font-weight:600;text-wrap:balance}
+.safe-steps span.d{display:block;margin-top:8px;font-size:14px;line-height:1.5;color:#A49F95;text-wrap:balance}
 
 /* ---------- 04 Resultados (faixa escura) ---------- */
 .res-band{--focus:#F4F1EA;margin-top:var(--sec);padding:var(--sec) 0 clamp(72px,7cqi,112px);background:var(--band);color:#F4F1EA}
-.is-dark .res-band{box-shadow:inset 0 1px 0 rgba(236,231,221,.1),inset 0 -1px 0 rgba(236,231,221,.1)}
+.is-dark .res-band{box-shadow:inset 0 1px 0 rgba(236,231,221,.1)} /* sem linha inferior: a navegação continua no mesmo fundo */
 .res-band .eyebrow{color:#A49F95}
 .res-band .eyebrow .n{color:#F4F1EA}
 .res-band .h2{max-width:18ch}
+/* PT: as frases são mais longas; sem o limite, cada uma ocupa a sua linha (no EN o limite já dá esse resultado) */
+html[lang="pt-BR"] .res-band .h2{max-width:none}
 /* Antes → depois: cada coluna tem a largura do seu conteúdo, então o número nunca passa da linha abaixo dele
    e a seta fica a mesma distância dos dois valores.
    A seta fica centralizada na altura dos números: desconta a altura da legenda (margem + respiro + 1 linha). */
-.ba-cap{margin:clamp(48px,5cqi,80px) 0 0;font-size:clamp(16px,1.3cqi,18px);line-height:1.5;color:#A49F95}
+.ba-cap{margin:clamp(48px,5cqi,80px) 0 0;font-size:clamp(16px,1.3cqi,18px);line-height:1.5;color:#A49F95;text-wrap:balance}
 .ba{--ba-fs:clamp(48px,7.2cqi,112px);--ba-lbl:clamp(16px,1.3cqi,18px);--ba-arw:clamp(24px,2.4cqi,36px);display:grid;grid-template-columns:max-content auto max-content;justify-content:start;align-items:end;column-gap:clamp(24px,3.6cqi,56px);margin-top:clamp(20px,2cqi,28px)}
 .ba-item{margin:0}
 .ba-item b{display:block;font-size:var(--ba-fs);line-height:.85;font-weight:600;letter-spacing:-.05em;white-space:nowrap}
@@ -181,15 +212,26 @@ body{margin:0}
 .ba-after b{color:#F4F1EA}
 .ba-after span{border-top:2px solid #B04A5A;padding-top:13px;color:#F4F1EA}
 .ba-arrow{margin-bottom:calc(34px + 1.5 * var(--ba-lbl) + (.85 * var(--ba-fs) - var(--ba-arw)) / 2);font-size:var(--ba-arw);line-height:1;color:#A49F95}
-.res-text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5cqi,80px);margin-top:clamp(56px,6cqi,88px)}
-.res-text p{margin:0;font-size:18px;line-height:1.65;color:#C9C3B8}
-.res-text p.lead{font-size:clamp(20px,1.9cqi,26px);line-height:1.35;font-weight:500;letter-spacing:-.015em;color:#F4F1EA}
+/* Os dois blocos na grade de 12 colunas (6 + 6): o texto da direita começa na coluna 7, como os textos do Prompt */
+/* Desktop: indicadores na mesma grade de 12 colunas dos textos abaixo ("~4h" na col. 1, "~5–10 min" na col. 7) */
+@container site (min-width:961px){
+  .ba{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+  .ba-before{grid-column:1/span 5;justify-self:start}
+  .ba-arrow{grid-column:6;justify-self:center}
+  .ba-after{grid-column:7/-1;justify-self:start}
+}
+.res-text{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(56px,6cqi,88px)}
+.res-text p{grid-column:7/-1;margin:0;font-size:18px;line-height:1.65;color:#C9C3B8;text-wrap:pretty}
+.res-text p.lead{grid-column:1/span 6;font-size:clamp(20px,1.9cqi,26px);line-height:1.35;font-weight:500;letter-spacing:-.015em;color:#F4F1EA}
 
 /* ---------- Encerramento ---------- */
-.endnav{padding-top:clamp(72px,7cqi,112px);padding-bottom:clamp(56px,6cqi,88px)}
-.close-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;padding-top:28px;border-top:1px solid var(--rule)}
+/* Encerramento em continuidade escura: a navegação usa o fundo de Resultados (sangra até as bordas) */
+.endnav{--focus:#F4F1EA;--accent:#B04A5A;--accent-ink:#E2D8CB;padding-top:0;padding-bottom:clamp(56px,6cqi,88px);background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax);color:#F4F1EA;transition:background-color .45s var(--ease)}
+.endnav .eyebrow{color:#A49F95}
+.close-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px;padding-top:28px;border-top:1px solid rgba(244,241,234,.16)}
 .next{display:grid;justify-items:end;gap:8px;text-align:right}
 .next-title{display:inline-flex;align-items:center;gap:14px;font-size:clamp(22px,2.2cqi,32px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
+.next-title .u{text-wrap:balance}
 .u{padding-bottom:2px;background-image:linear-gradient(var(--accent),var(--accent));background-repeat:no-repeat;background-position:0 100%;background-size:0% 2px;transition:background-size .55s var(--ease)}
 .next .arr{display:inline-block;transition:transform .4s var(--ease)}
 .next:hover .u,.next:focus-visible .u{background-size:100% 2px}
@@ -200,7 +242,7 @@ body{margin:0}
 .home-link:hover .arr{transform:translateX(-4px)}
 
 .foot{--focus:#F4F1EA;background:var(--contact-bg);color:var(--contact-muted);transition:background-color .45s var(--ease)}
-.is-dark .foot{box-shadow:inset 0 1px 0 var(--contact-rule)}
+.foot{box-shadow:inset 0 1px 0 var(--contact-rule)} /* separa o rodapé da navegação escura (já era assim no tema escuro) */
 .foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding-block:28px;font-size:14px}
 .foot-links{display:flex;flex-wrap:wrap;gap:0 28px}
 .foot a{display:inline-flex;align-items:center;gap:6px;min-height:44px;transition:color .2s var(--ease)}
@@ -224,13 +266,21 @@ body{margin:0}
 
 /* ---------- Tablet ---------- */
 @container site (max-width:960px){
-  .open-sub{grid-column:1/-1}
-  .role-label,.role-text{grid-column:1/-1}
+  .open-sub,html[lang="pt-BR"] .open-sub{grid-column:1/-1}
+  .role-label,.role-text,html[lang="en"] .role-text{grid-column:1/-1}
+  html[lang="pt-BR"] .sol-head > .lede,html[lang="pt-BR"] .evo-head > .lede{max-width:36em}
   .role-text{margin-top:14px}
   .prob-text,.prob-nums,.sol-head,.prompt-shot,.prompt-text,.iter-text,.iter-shots,.evo-head{grid-column:1/-1}
   .prompt-text,.iter-shots{margin-top:clamp(40px,5cqi,56px)}
-  .safe{grid-template-columns:1fr}
   .safe-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}
+  .prob-text .h2{width:auto}
+  .role-text{max-width:34em} /* ~646px: a mesma medida dos ledes (36em a 18px) */
+  .flow{grid-template-columns:1fr;row-gap:36px}
+  .flow li:not(:last-child)::after{display:none}
+  .flow p{max-width:36em}
+  .res-text{grid-template-columns:1fr;row-gap:24px;max-width:36em}
+  .res-text p,.res-text p.lead{grid-column:auto}
+  .res-text p.lead{text-wrap:balance}
 }
 /* ---------- Mobile ---------- */
 @container site (max-width:600px){
@@ -250,12 +300,14 @@ body{margin:0}
   .nav a::after{display:none}
   .nav a[aria-current]{color:var(--accent-ink)}
   .open-title{grid-column:1/-1}
+  .open-sub{text-wrap:pretty} /* 7 linhas no celular: o balance só atua até 6 */
   .cover.is-flow{margin-inline:calc(var(--pad) * -1);border-radius:0}
   .prob-nums{grid-template-columns:1fr;row-gap:28px}
   .deflist div{grid-template-columns:1fr;gap:6px}
   .iter-shots{grid-template-columns:1fr}
   .flow{grid-template-columns:1fr;row-gap:36px}
-  .flow li:not(:last-child)::after{display:none}
+  /* A seta do desktop vira ↓, apoiada na linha da etapa seguinte */
+  .flow li:not(:last-child)::after{display:block;content:"↓";top:auto;right:auto;left:0;bottom:-36px;transform:translate(0,50%);padding:0 8px 0 0}
   .safe-steps{grid-template-columns:1fr;row-gap:20px}
   .ba{--ba-fs:clamp(44px,13cqi,64px);grid-template-columns:minmax(0,max-content);row-gap:32px}
   .ba-arrow{display:none}
@@ -263,4 +315,7 @@ body{margin:0}
   .close-nav{flex-direction:column;align-items:flex-start}
   .next{justify-items:start;text-align:left}
   .lede{font-size:17px}
+  /* No celular o texto já ocupa a largura toda: mantém o balance, que dá o melhor contorno nessa largura */
+  .lede,.deflist dd,.flow p,.evo-note{text-wrap:balance}
+  .iter-text .lede .s{display:inline}
 }
