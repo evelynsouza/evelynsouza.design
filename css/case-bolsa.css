@@ -229,6 +229,15 @@ body{margin:0}
   .sol-text,.sol-shot{grid-column:1/-1}
   .sol-shot{margin-top:clamp(40px,5cqi,56px)}
 }
+/* ---------- Análise: texto e imagem empilhados entre 961 e 1100 ---------- */
+@container site (min-width:961px) and (max-width:1100px){
+  .ana-text,.ana-shot{grid-column:1/-1}
+  .ana-text > .lede,.ana-foot{max-width:40em}
+  .metric{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
+  .metric b{grid-column:1/span 3}
+  .metric p{grid-column:4/span 8}
+  .ana-shot{grid-column:1/span 10;margin-top:clamp(40px,5cqi,56px);align-self:start}
+}
 /* ---------- Tablet ---------- */
 @container site (max-width:960px){
   .open-sub{grid-column:1/-1}
@@ -258,6 +267,11 @@ body{margin:0}
   .cover{aspect-ratio:4/5}
   .cover img{height:94%}
   .cover.is-comp{aspect-ratio:1600/900;margin-inline:calc(var(--pad) * -1);border-radius:0}
+  /* Mockups deslizáveis: as três telas em escala legível, rolagem só dentro do bloco */
+  .cover.is-comp{aspect-ratio:auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+  .cover.is-comp img{width:168.44%;max-width:none;height:auto;aspect-ratio:1100/900;object-fit:cover;object-position:48.6% 50%;margin:-12.25% 0 -9.49%}
+  .sol-shot{margin-inline:calc(var(--pad) * -1);border-radius:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+  .sol-shot img{width:189.72%;max-width:none;height:auto;aspect-ratio:1267/1024;object-fit:cover;object-position:50% 50%;margin:-8.98% 0 -7.33%}
   .role-boxes,.dual,.steps3,.steps4{grid-template-columns:1fr}
   .steps3,.steps4{row-gap:32px}
   .dual{row-gap:40px}
