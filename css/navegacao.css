@@ -36,13 +36,23 @@ picture{display:contents}
 }
 /* Itens do menu em uma linha só ("Sobre mim" / "About me" não quebram no cabeçalho de tablet) */
 .nav a{white-space:nowrap}
-/* Assinatura no rodapé, ao lado do copyright; em telas estreitas vai para a linha de baixo, sem o separador */
-@container site (max-width:960px){
-  .credit{display:block;margin-top:4px}
-  .credit-sep{display:none}
+/* Assinatura no rodapé, ao lado do copyright ("© 2026 Evelyn Souza | Feito com…").
+   O separador fica preso ao copyright: a linha nunca começa nem termina só com o "|". */
+.credit-sep{white-space:nowrap}
+/* Rodapé dos cases no tablet estreito (601–819): copyright, assinatura e três links não cabem
+   numa linha só; a assinatura vai para a linha de baixo, sem o separador, e os links seguem à direita.
+   De 820 a 960 o rodapé dos cases volta a ser uma linha, como no desktop. */
+@container site (min-width:601px) and (max-width:819px){
+  .foot-in .credit{display:block;margin-top:4px}
+  .foot-in .credit-sep{display:none}
 }
-/* Rodapé dos cases em celulares: E-mail e LinkedIn juntos; "Voltar ao topo" (último link) em linha própria */
+/* Celulares: rodapé empilhado. Assinatura na primeira linha, "Voltar ao topo" embaixo;
+   nos cases, E-mail e LinkedIn juntos entre os dois.
+   Quando a assinatura não cabe numa linha (abaixo de ~450px), ela quebra só logo depois do "|":
+   "© 2026 Evelyn Souza |" / "Feito com vibe coding e Claude Code." — sem cortar a frase no meio. */
 @container site (max-width:600px){
+  .contact-foot>span,.foot-in>span{flex-basis:100%;text-wrap:nowrap}
+  .contact-foot .credit-sep::after,.foot-in .credit-sep::after{content:"\200B";text-wrap:wrap}
   .foot-links{flex-basis:100%}
   .foot-links a:last-child{flex-basis:100%}
 }

@@ -319,3 +319,13 @@ html[lang="pt-BR"] .res-band .h2{max-width:none}
   .lede,.deflist dd,.flow p,.evo-note{text-wrap:balance}
   .iter-text .lede .s{display:inline}
 }
+/* Cabeçalho no tablet estreito (601–820): nome em uma linha e cargo embaixo, como na Home e no mobile */
+@container site (min-width:601px) and (max-width:820px){
+  .brand{font-size:15px;white-space:nowrap;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+  .brand-sep{display:none}
+  .brand-role{font-size:11.5px;line-height:1.2}
+}
+@container site (min-width:601px) and (max-width:680px){
+  .nav a{padding:0 9px}
+  .nav a::after{left:9px;right:9px}
+}
