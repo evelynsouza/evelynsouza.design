@@ -34,6 +34,8 @@ picture{display:contents}
   .lang a{min-width:26px;padding:0 2px;font-size:12px}
   .topbar .theme-btn,.topbar .menu-btn{width:40px;height:40px}
 }
+/* Itens do menu em uma linha só ("Sobre mim" / "About me" não quebram no cabeçalho de tablet) */
+.nav a{white-space:nowrap}
 /* Assinatura no rodapé, ao lado do copyright; em telas estreitas vai para a linha de baixo, sem o separador */
 @container site (max-width:960px){
   .credit{display:block;margin-top:4px}

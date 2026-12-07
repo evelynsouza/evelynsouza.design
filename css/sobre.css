@@ -70,9 +70,10 @@ body{margin:0}
 .is-dark .theme-btn .i-sun{opacity:1;transform:none}
 
 /* ---------- Apresentação ---------- */
-.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:start;padding-top:clamp(56px,7cqi,120px)}
+/* Título curto ("Sobre mim"), um degrau acima dos títulos de seção (~60px no desktop); texto centralizado em relação à foto */
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:center;padding-top:clamp(56px,7cqi,120px)}
 .about-text{grid-column:1/span 6}
-.about-title{margin:32px 0 0;font-size:clamp(36px,4.3cqi,66px);line-height:1.04;font-weight:600;letter-spacing:-.04em}
+.about-title{margin:0;font-size:clamp(36px,4.2cqi,60px);line-height:1.04;font-weight:600;letter-spacing:-.037em}
 .about-body{display:grid;gap:22px;margin-top:44px;max-width:54ch;font-size:18px;line-height:1.7;color:var(--ink-2)}
 .about-body p{margin:0}
 .link-line{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:36px;font-size:17px;font-weight:600;border-bottom:1.5px solid currentColor;transition:color .25s var(--ease)}
@@ -80,39 +81,83 @@ body{margin:0}
 .link-line:hover{color:var(--accent-ink)}
 .link-line:hover .arr{transform:translate(3px,-3px)}
 .photo{grid-column:9/-1;position:relative;margin:0}
-.photo-img{display:block;width:100%;max-width:380px;height:auto;margin-left:auto;margin-top:calc(32px + 1.5em);border-radius:6px}
+.photo-img{display:block;width:100%;max-width:380px;height:auto;margin-left:auto;border-radius:6px}
 .photo-frame{position:relative;display:grid;place-items:center;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--cover-stone);color:var(--cover-stone-ink);transition:background-color .45s var(--ease)}
 .photo-frame svg{position:absolute;inset:0;width:100%;height:100%}
 .photo-label{position:relative;display:grid;justify-items:center;gap:14px;text-align:center;font-size:13px;font-weight:500;opacity:.8}
 .photo figcaption{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:13px;color:var(--muted)}
 
 /* ---------- Princípios ---------- */
-.section{padding-top:clamp(96px,11cqi,176px)}
+.section{padding-top:clamp(72px,7.5cqi,120px)}
 .block-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);align-items:end;padding-bottom:clamp(40px,5cqi,72px)}
 .block-title{grid-column:1/span 6;margin:20px 0 0;font-size:clamp(34px,3.6cqi,56px);line-height:1.05;font-weight:600;letter-spacing:-.035em}
 .block-lede{grid-column:8/-1;margin:0;max-width:42ch;color:var(--ink-2)}
-.section.has-rule{padding-top:clamp(64px,7cqi,112px)}
-.sec-divider{display:block;height:1px;margin:0 0 clamp(56px,6cqi,96px);border:0;background:var(--rule)}
-.life-head{grid-column:1/span 7}
-.life-head .block-lede.life-lede{margin-top:clamp(16px,1.6cqi,22px);max-width:100%}
+/* Ritmo vertical: o espaço entre seções vem só do padding da seção (sem margem extra no título).
+   Na seção com fio, o mesmo espaço é dividido em duas metades, acima e abaixo do fio. */
+.block-head>.block-title{margin-top:0}
+.section.has-rule{padding-top:clamp(40px,4cqi,64px)}
+.sec-divider{display:block;height:1px;margin:0 0 clamp(40px,4cqi,64px);border:0;background:var(--rule)}
 .principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);margin:0;padding:0;list-style:none}
 .principles li{padding-top:28px;border-top:1px solid var(--rule)}
 .pr-n{font-size:13px;font-weight:700;color:var(--accent-ink);font-variant-numeric:tabular-nums}
 .principles h3{margin:20px 0 0;font-size:24px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
 .principles p{margin:14px 0 0;max-width:38ch;font-size:16px;line-height:1.65;color:var(--ink-2)}
 
-/* ---------- Fora do trabalho ---------- */
-.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);row-gap:48px;margin:0;padding:0 0 clamp(96px,11cqi,176px);list-style:none}
+/* ---------- Experiência profissional — linha do tempo ---------- */
+/* Marcos em ordem cronológica, alternando acima e abaixo da linha; o período fica sempre junto da linha.
+   Hierarquia de cada marco: cargo, empresa, período. */
+/* Colunas das pontas com meia largura: os marcos ficam igualmente espaçados e o primeiro/último
+   alinham o texto pela borda do conteúdo, sem invadir a margem lateral */
+.tl{display:grid;grid-template-columns:minmax(0,.5fr) repeat(4,minmax(0,1fr)) minmax(0,.5fr);grid-template-rows:auto 24px auto;margin:0;padding:0;list-style:none}
+.tl::before{content:"";grid-row:2;grid-column:1/-1;align-self:center;margin-inline:5px;border-top:1px dashed var(--rule-strong)}
+.tl li{grid-row:1/-1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;justify-items:unsafe center;min-width:0;text-align:center}
+.tl li:nth-child(1){grid-column:1}
+.tl li:nth-child(2){grid-column:2}
+.tl li:nth-child(3){grid-column:3}
+.tl li:nth-child(4){grid-column:4}
+.tl li:nth-child(5){grid-column:5}
+.tl li:nth-child(6){grid-column:6}
+.tl-dot{grid-row:2;align-self:center;position:relative;z-index:1;width:11px;height:11px;border:1.5px solid var(--ink-2);border-radius:50%;background:var(--bg);transition:background-color .45s var(--ease)}
+.tl .is-current .tl-dot{border-color:var(--accent);background:var(--accent)}
+.tl-text{grid-row:1;align-self:end;display:flex;flex-direction:column;align-items:center;width:max-content;max-width:min(300px,200%);padding-bottom:20px}
+.tl li:nth-child(even) .tl-text{grid-row:3;align-self:start;padding:20px 0 0}
+.tl-role{margin:0;font-size:19px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.tl-co{margin:2px 0 0;font-size:16px;line-height:1.45;color:var(--ink-2)}
+.tl-date{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--muted);white-space:nowrap}
+/* Abaixo da linha o período vem primeiro, colado à linha */
+.tl li:nth-child(even) .tl-date{order:-1;margin:0 0 6px}
+.tl li:first-child{justify-items:start;text-align:left}
+.tl li:first-child .tl-text{align-items:flex-start;max-width:300px}
+.tl li:last-child{justify-items:unsafe end;text-align:right}
+.tl li:last-child .tl-text{align-items:flex-end;max-width:300px}
+
+/* ---------- Formação (seção própria) ---------- */
+/* Sempre vertical, em qualquer largura: título no topo e os cursos abaixo, um por linha, entre fios.
+   Curso em destaque e, abaixo, instituição e período — tudo à esquerda.
+   Distância título → lista igual à das outras seções (.block-head). */
+.edu{display:block}
+.edu-title{margin:0;font-size:clamp(34px,3.6cqi,56px);line-height:1.05;font-weight:600;letter-spacing:-.035em}
+.edu-list{margin:clamp(40px,5cqi,72px) 0 0;padding:0;list-style:none;border-bottom:1px solid var(--rule)}
+.edu-list li{padding:24px 0;border-top:1px solid var(--rule)}
+.edu-name{margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.015em}
+.edu-meta{margin:6px 0 0;font-size:16px;line-height:1.5;color:var(--muted)}
+
+/* ---------- Fora do trabalho (versão original) ---------- */
+.life-head{grid-column:1/-1}
+.life-head .block-lede.life-lede{margin-top:clamp(16px,1.6cqi,22px);max-width:100%}
+/* Três fotos ocupando toda a largura, com respiro maior entre elas; recorte 5:6 para a altura não crescer demais */
+.life{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(32px,4.5cqi,72px);row-gap:48px;margin:0;padding:0 0 clamp(96px,11cqi,176px);list-style:none}
 .life-tile{position:relative;aspect-ratio:5/4;border-radius:4px;overflow:hidden;transition:background-color .45s var(--ease)}
 .life-tile svg{position:absolute;inset:0;width:100%;height:100%}
-.life-tile.is-photo{aspect-ratio:4/5;border-radius:6px;background:var(--bg-2)}
+.life-tile.is-photo{aspect-ratio:5/6;border-radius:6px;background:var(--bg-2)}
 .life-tile.is-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.life-head .block-title{max-width:100%}
-.t-wine{background:var(--cover-wine);color:#F4F1EA}
-.t-graphite{background:var(--cover-graphite);color:#F4F1EA;box-shadow:inset 0 0 0 1px var(--rule)}
-.t-stone{background:var(--cover-stone);color:var(--cover-stone-ink)}
+.life-head .block-title{width:auto!important;max-width:100%} /* anula a largura fixa (540px) do HTML original: título em uma linha no desktop */
 .life h3{margin:24px 0 0;font-size:20px;font-weight:600;letter-spacing:-.015em}
 .life p{margin:8px 0 0;font-size:16px;line-height:1.6}
+
+/* ---------- Quebra de linha ---------- */
+.about-title,.block-title,.principles h3{text-wrap:balance}
+main p{text-wrap:pretty}
 
 /* ---------- Contato ---------- */
 .contact{--focus:#F4F1EA;background:var(--contact-bg);color:var(--contact-ink);padding-top:clamp(88px,10cqi,160px);transition:background-color .45s var(--ease)}
@@ -161,11 +206,45 @@ body{margin:0}
   .photo{grid-column:9/-1}
   .block-title{grid-column:1/-1;max-width:100%}
   .block-lede{grid-column:1/span 9;margin-top:20px}
-  .life-head{grid-column:1/-1}
-  .principles{grid-template-columns:minmax(0,1fr);row-gap:40px}
-  .life{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Princípios lado a lado também no tablet, com título e texto um pouco menores */
+  .principles{column-gap:24px}
+  .principles h3{font-size:20px}
+  .principles p{font-size:15px}
+  .life{row-gap:40px}
+  .life h3{margin-top:18px;font-size:18px}
+  .life p{font-size:15px}
   .contact-main{grid-column:1/-1}
   .contact-side{grid-column:1/span 8;margin-top:56px}
+}
+/* ---------- Linha do tempo vertical ---------- */
+@container site (max-width:960px){
+  /* Linha do tempo vertical (tablet e celular): marco à esquerda; cargo, empresa e período à direita */
+  .tl{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .tl::before{display:none}
+  .tl li,.tl li:nth-child(n){grid-row:auto;grid-column:1;position:relative;grid-template-columns:11px minmax(0,1fr);grid-template-rows:none;column-gap:18px;justify-items:start;text-align:left;padding-bottom:22px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li:not(:last-child)::after{content:"";position:absolute;left:5px;top:13px;bottom:-13px;border-left:1px dashed var(--rule-strong)}
+  .tl-dot{grid-row:1;grid-column:1;align-self:start;margin-top:7px}
+  .tl-text,.tl li:nth-child(n) .tl-text{grid-row:1;grid-column:2;align-self:start;flex-direction:column;align-items:flex-start;width:auto;max-width:none;padding:0}
+  .tl li:nth-child(even) .tl-date{order:0;margin:6px 0 0}
+  .tl-role{font-size:19px}
+  .tl-co{font-size:16px}
+  .tl-date{font-size:14px}
+}
+/* Tablet (601–960): duas colunas com três marcos cada, lidas de cima para baixo e depois da esquerda para a direita
+   (FAE → UnitedHealth na primeira, TIVIT → Santander na segunda). As linhas são compartilhadas, então os
+   pontos das duas colunas ficam alinhados; o fio tracejado só liga marcos da mesma coluna. */
+@container site (min-width:601px) and (max-width:960px){
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:var(--gap)}
+  .tl li,.tl li:nth-child(n){grid-column:auto}
+  .tl li:nth-child(3){padding-bottom:0}
+  .tl li:nth-child(3)::after{display:none}
+}
+/* Tablet, versão em inglês: "Evidence-driven strategy" não quebra no hífen.
+   O balanceamento de linhas (text-wrap:balance) cortava em "Evidence- / driven strategy";
+   com quebra comum o título fica "Evidence-driven / strategy". Os outros dois princípios seguem balanceados. */
+@container site (min-width:601px) and (max-width:960px){
+  :lang(en) .principles li:nth-child(2) h3{text-wrap:wrap}
 }
 /* ---------- Mobile ---------- */
 @container site (max-width:600px){
@@ -186,17 +265,32 @@ body{margin:0}
   .nav a[aria-current]{color:var(--accent-ink)}
   .about-text{display:contents}
   .about-text>*,.photo{grid-column:1/-1;min-width:0}
-  .about-title{order:1;margin-top:0;font-size:clamp(32px,9cqi,40px);line-height:1.08}
+  .about-title{order:1;margin-top:0;font-size:clamp(36px,10cqi,42px);line-height:1.06}
   .photo{order:2;margin:36px 0 0}
-  .photo-img{width:100%;max-width:300px;height:auto;margin:0}
+  .photo-img{width:100%;max-width:240px;height:auto;margin:0}
   .about-body{order:3;margin-top:36px;max-width:100%;font-size:17px}
   .about-text>.link-line{order:4;justify-self:start}
   .block-head>div{grid-column:1/-1!important;min-width:0}
   .block-title{width:auto!important;max-width:100%}
   .block-lede{grid-column:1/-1}
-  .life{grid-template-columns:minmax(0,1fr)}
+  /* Fora do trabalho: foto menor à esquerda e título + legenda ao lado, para a seção não ficar longa demais */
+  .life{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  .life li{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;align-items:start}
+  .life-tile{grid-row:1/-1}
+  .life h3{grid-column:2;margin:0;font-size:18px;line-height:1.3}
+  .life p{grid-column:2;margin-top:6px;font-size:15px;line-height:1.55}
+  .principles{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .principles li{padding-top:20px}
+  .principles h3{margin-top:10px;font-size:21px}
+  .principles p{margin-top:8px;font-size:16px}
+  .edu-list li{padding:20px 0}
+  .edu-name{font-size:19px}
   .contact-side{grid-column:1/-1}
   .contact-row{grid-template-columns:72px minmax(0,1fr) auto}
   .contact-value{font-size:16px}
+}
+/* Celulares estreitos: um pouco mais de largura para as legendas de "Fora do trabalho" */
+@container site (max-width:380px){
+  .life li{grid-template-columns:minmax(0,34%) minmax(0,1fr);column-gap:14px}
 }
 .is-dark .contact{box-shadow:inset 0 1px 0 var(--contact-rule)}
