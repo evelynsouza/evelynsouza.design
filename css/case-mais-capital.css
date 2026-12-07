@@ -225,6 +225,8 @@ body{margin:0}
 /* A seção seguinte já sai de uma mudança de fundo: não soma mais um espaçamento cheio */
 .sol + .sec{padding-top:clamp(72px,7cqi,112px)}
 .flow-shot img{display:block;width:100%;height:auto;border-radius:8px}
+/* Foco por teclado na figura rolável: contorno para dentro, visível nos quatro lados mesmo de borda a borda no mobile */
+.flow-shot:focus-visible{outline-offset:-2px}
 .screens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,2.4cqi,40px);row-gap:40px;margin:clamp(40px,4cqi,64px) 0 0;padding:0;list-style:none}
 .screen{margin:0}
 .phone{position:relative;overflow:hidden;aspect-ratio:9/19.5;border-radius:clamp(16px,2cqi,30px);border:1px dashed rgba(244,241,234,.26);display:grid;place-items:center;padding:12px;text-align:center;font-size:12px;line-height:1.4;color:#A49F95}
@@ -265,6 +267,12 @@ body{margin:0}
 .foot a{display:inline-flex;align-items:center;gap:6px;min-height:44px;transition:color .2s var(--ease)}
 .foot a:hover{color:var(--contact-ink)}
 
+/* ---------- Quebra de linha ---------- */
+/* Títulos curtos: linhas equilibradas, sem palavra sozinha na última linha */
+.h2,.ctx-title,.ins h3,.dec h3,.shift-title{text-wrap:balance}
+/* Textos corridos: evita palavra sozinha no fim (como no Case 02) */
+main p,main li{text-wrap:pretty}
+
 /* ---------- Movimento ---------- */
 @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 @keyframes drift{from{transform:translateY(24px)}to{transform:none}}
@@ -281,6 +289,25 @@ body{margin:0}
   .site *,.site *::before,.site *::after{animation:none!important;transition-duration:.01ms!important}
 }
 
+/* ---------- Desktop (961+) ---------- */
+/* Decisões em 2 colunas: figura, título e texto de cada linha em trilhas compartilhadas (títulos alinhados).
+   O espaço entre as linhas de cards passa do row-gap para a margem dos cards a partir da 2ª linha,
+   para que o gap da lista não se aplique entre figura, título e texto dentro do subgrid. */
+@container site (min-width:961px){
+  .dec-list{row-gap:0}
+  .dec-list > li{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
+  .dec-list > li:nth-child(n+3){margin-top:clamp(48px,5cqi,64px)}
+}
+/* ---------- Desktop compacto (961–1199) ---------- */
+/* "A proposta": rótulos das ligações sobem para cima das pílulas e podem quebrar em duas linhas */
+@container site (min-width:961px) and (max-width:1199px){
+  .link span{bottom:30px;width:max-content;max-width:calc(100% + 24px);white-space:normal;text-align:center;line-height:1.3;text-wrap:balance}
+  /* "Para avançar": o rótulo quebra só quando falta espaço (12px de folga de cada lado) e os boxes ficam com a mesma altura */
+  .gate{align-items:stretch}
+  .gate-line{align-self:center}
+  .gate .dn{display:grid;align-content:center}
+  .gate-line span{width:max-content;max-width:calc(100% - 24px);white-space:normal;text-align:center;line-height:1.25;text-wrap:balance}
+}
 /* ---------- Tablet ---------- */
 @container site (max-width:960px){
   .open-sub{grid-column:1/span 10}
@@ -296,9 +323,25 @@ body{margin:0}
   .flows .draft{margin-left:0}
   .before{grid-template-columns:repeat(2,minmax(0,1fr))}
   .before li:nth-child(even){margin-top:0}
+  /* "A proposta": diagrama vertical em tablet e mobile */
+  .after{flex-direction:column;align-items:flex-start;padding-left:4px}
+  .link{flex:none;width:2px;min-width:0;height:48px;margin-left:24px}
+  .link.dashed{width:0;height:40px;border-top:0;border-left:1px dashed var(--rule-strong)}
+  .link span{left:16px;bottom:auto;top:50%;transform:translateY(-50%)}
   .ins-list{grid-template-columns:1fr;row-gap:36px}
+  .dec-list{grid-template-columns:1fr}
   .screens{grid-template-columns:repeat(2,minmax(0,1fr))}
   .learn-text{grid-column:1/-1}
+}
+/* ---------- Tablet (601–960) ---------- */
+/* Contexto: duas colunas e "O desafio" na linha inteira abaixo */
+@container site (min-width:601px) and (max-width:960px){
+  .ctx{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:clamp(32px,4cqi,40px)}
+  .ctx-item.is-goal{grid-column:1/-1}
+}
+/* "O desafio" mais largo que os outros títulos do contexto a partir de 601 (no mobile segue sem limite) */
+@container site (min-width:601px){
+  .ctx-item.is-goal .ctx-title{max-width:22ch}
 }
 /* ---------- Mobile ---------- */
 @container site (max-width:600px){
@@ -317,7 +360,7 @@ body{margin:0}
   .nav a:first-child{border-top:0}
   .nav a::after{display:none}
   .nav a[aria-current]{color:var(--accent-ink)}
-  .open-q,.disc-head,.disc-main,.disc-photo,.sol-head,.sol-text,.res-head,.res-lead,.res-support{grid-column:1/-1}
+  .open-sub,.open-q,.disc-head,.disc-main,.disc-photo,.sol-head,.sol-text,.res-head,.res-lead,.res-support{grid-column:1/-1}
   .meta{grid-template-columns:1fr}
   .stage{aspect-ratio:4/5}
   .stage.has-hero{aspect-ratio:1672/941}
@@ -328,14 +371,12 @@ body{margin:0}
   .ctx{grid-template-columns:1fr;row-gap:32px}
   .ctx-title{max-width:none;font-size:clamp(24px,7cqi,30px)}
   .before{grid-template-columns:1fr}
-  .after{flex-direction:column;align-items:flex-start;padding-left:4px}
-  .link{flex:none;width:2px;min-width:0;height:48px;margin-left:24px}
-  .link.dashed{width:0;height:40px;border-top:0;border-left:1px dashed var(--rule-strong)}
-  .link span{left:16px;bottom:auto;top:50%;transform:translateY(-50%)}
   .disc-head,.disc-main,.disc-photo{grid-row:auto}
   .disc-photo{margin-top:36px;max-width:300px}
   .journey-scroll img{width:880px;max-width:none}
-  .dec-list{grid-template-columns:1fr}
+  /* Fluxo de telas: rolagem lateral interna, de borda a borda, com a primeira tela alinhada ao texto */
+  .flow-shot{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:thin}
+  .flow-shot img{width:880px;max-width:none}
   .gate{grid-template-columns:1fr}
   .gate-line{width:2px;height:44px;margin:0 auto}
   .gate-line span{left:14px;bottom:auto;top:50%;transform:translateY(-50%)}
