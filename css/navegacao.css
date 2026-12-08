@@ -48,13 +48,22 @@ picture{display:contents}
 }
 /* Celulares: rodapé empilhado. Assinatura na primeira linha, "Voltar ao topo" embaixo;
    nos cases, E-mail e LinkedIn juntos entre os dois.
-   Quando a assinatura não cabe numa linha (abaixo de ~450px), ela quebra só logo depois do "|":
-   "© 2026 Evelyn Souza |" / "Feito com vibe coding e Claude Code." — sem cortar a frase no meio. */
+   A assinatura vira três blocos flexíveis ("© 2026 Evelyn Souza", "|", "Feito com…"): quando não cabe
+   numa linha, o "Feito com…" desce inteiro para a linha de baixo e o "|" fica no fim da primeira.
+   Nada usa nowrap: em telas muito estreitas o texto ainda quebra normalmente e nunca passa da largura
+   da tela (o Safari/Chrome do iPhone ignoravam o ponto de quebra da versão anterior e o rodapé vazava). */
 @container site (max-width:600px){
-  .contact-foot>span,.foot-in>span{flex-basis:100%;text-wrap:nowrap}
-  .contact-foot .credit-sep::after,.foot-in .credit-sep::after{content:"\200B";text-wrap:wrap}
-  .foot-links{flex-basis:100%}
+  .contact-foot>span,.foot-in>span{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.32em;flex-basis:100%;min-width:0;max-width:100%}
+  .contact-foot .credit,.foot-in .credit{display:contents}
+  .contact-foot .credit-sep,.foot-in .credit-sep{display:block}
+  .foot-links{flex-basis:100%;min-width:0}
   .foot-links a:last-child{flex-basis:100%}
+}
+/* Cabeçalho de 601 a 620px: o menu em português passava 3px da largura (rolagem lateral);
+   1px a menos de respiro em cada item resolve sem mudar fonte nem layout */
+@container site (min-width:601px) and (max-width:620px){
+  .topbar .nav a{padding:0 8px}
+  .topbar .nav a::after{left:8px;right:8px}
 }
 @container site (max-width:350px){
   .topbar .brand{white-space:normal}

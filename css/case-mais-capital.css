@@ -373,10 +373,9 @@ main p,main li{text-wrap:pretty}
   .before{grid-template-columns:1fr}
   .disc-head,.disc-main,.disc-photo{grid-row:auto}
   .disc-photo{margin-top:36px;max-width:300px}
-  .journey-scroll img{width:880px;max-width:none}
-  /* Fluxo de telas: rolagem lateral interna, de borda a borda, com a primeira tela alinhada ao texto */
-  .flow-shot{overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:thin}
-  .flow-shot img{width:880px;max-width:none}
+  /* Jornada "Visão do cliente" e fluxo de telas da solução: imagem inteira na largura do conteúdo,
+     na proporção original, sem rolagem lateral (antes as duas tinham 880px fixos) */
+  .journey-scroll img,.flow-shot img{width:100%;max-width:100%;height:auto}
   .gate{grid-template-columns:1fr}
   .gate-line{width:2px;height:44px;margin:0 auto}
   .gate-line span{left:14px;bottom:auto;top:50%;transform:translateY(-50%)}
