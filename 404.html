@@ -140,6 +140,23 @@
 })();
 </script>
 <script>
+/* Seletor PT | EN: mantém o mesmo caminho ao trocar de idioma (a URL continua inexistente e cai nesta 404).
+   PT /a/b → EN /en/a/b; EN /en/a/b → PT /a/b. Query e âncora são preservadas.
+   Sem JavaScript, os links continuam levando para / e /en/. */
+(function () {
+  var loc = window.location;
+  var path = loc.pathname || '/';
+  var rest = loc.search + loc.hash;
+  var en = /^\/en(\/|$)/i;
+  var ptPath = en.test(path) ? (path.replace(/^\/en/i, '') || '/') : path;
+  var enPath = en.test(path) ? path : '/en' + path;
+  var pt = document.querySelector('.lang a[data-lang="pt"]');
+  var eng = document.querySelector('.lang a[data-lang="en"]');
+  if (pt) pt.setAttribute('href', ptPath + rest);
+  if (eng) eng.setAttribute('href', enPath + rest);
+})();
+</script>
+<script>
 /* Menu mobile: tocar no véu atrás do painel fecha o menu pelo próprio botão do main.js
    (mesmo caminho do botão de fechar; Esc continua igual). */
 document.addEventListener('click', function (e) {
