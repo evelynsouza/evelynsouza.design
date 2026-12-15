@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Página 404 única do site (o GitHub Pages só usa o 404.html da raiz, com status HTTP 404 real).
+     O idioma vem da URL: caminhos em /en/ mostram a versão em inglês; o resto, em português.
+     Todos os caminhos são absolutos, porque esta página pode ser servida em qualquer profundidade. -->
+<script>
+(function () {
+  if (/^\/en(\/|$)/i.test(window.location.pathname)) {
+    var d = document.documentElement;
+    d.setAttribute('lang', 'en');
+    d.classList.add('is-en');
+    document.title = 'Page not found | Evelyn Souza';
+  }
+})();
+</script>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Página não encontrada | Evelyn Souza</title>
+<meta name="description" content="Esta página não existe. Volte para o portfólio de Evelyn Souza.">
+<meta name="author" content="Evelyn Souza">
+<meta name="robots" content="noindex, follow">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/navegacao.css?v=20261212">
+<link rel="stylesheet" href="/css/404.css?v=20261214">
+</head>
+<body>
+<div class="shell">
+<div class="site" id="topo">
+<script>
+/* Tema salvo aplicado antes da primeira pintura (mesma chave "es-theme" do main.js), para quem escolheu
+   o tema escuro não ver o claro piscar. O main.js continua sendo o dono do tema e do botão. */
+(function () {
+  try { if (window.localStorage.getItem('es-theme') === 'dark') document.currentScript.parentNode.classList.add('is-dark'); } catch (e) {}
+})();
+</script>
+  <a class="skip" href="#conteudo" data-en="Skip to content" data-en-href="#content">Pular para o conteúdo</a>
+
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="/" data-en-href="/en/"><span class="brand-name">Evelyn Souza</span><span class="brand-sep" aria-hidden="true"></span><span class="brand-role"><span class="role-a">UX&nbsp;&amp;&nbsp;Product&nbsp;Designer</span><span class="role-dot"> · </span><span class="role-b">AI&nbsp;<span class="role-long">Product&nbsp;</span>Builder</span></span></a>
+      <div class="nav-wrap">
+        <nav class="nav" id="menu" aria-label="Principal" data-en-label="Main">
+          <a href="/" data-click="go-projects" data-en="Projects" data-en-href="/en/">Projetos</a>
+          <a href="/sobre" data-click="close-menu" data-en="About" data-en-href="/en/about">Sobre</a>
+          <a href="#contato" data-click="close-menu" data-en="Contact" data-en-href="#contact">Contato</a>
+        </nav>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <div class="lang" role="group" aria-label="Idioma" data-en-label="Language"><a href="/" lang="pt-BR" hreflang="pt-BR" title="Português" aria-current="true" data-lang="pt">PT</a><a href="/en/" lang="en" hreflang="en" title="English" data-lang="en">EN</a></div>
+        <button class="theme-btn" type="button" aria-label="Tema escuro" data-en-label="Dark mode" aria-pressed="false" data-click="toggle-theme">
+          <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path></svg>
+          <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"></path></svg>
+        </button>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-click="toggle-menu"><span class="bar" aria-hidden="true"></span><span class="bar" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" data-en-id="content" class="nf-main">
+    <section class="wrap nf" aria-labelledby="nf-title">
+      <div class="nf-text">
+        <p class="eyebrow intro intro-1"><span class="l-pt">Erro 404 · Página não encontrada</span><span class="l-en" lang="en">Error 404 · Page not found</span></p>
+        <h1 id="nf-title" class="nf-title">
+          <span class="nf-code intro intro-2">404<span class="accent">.</span></span>
+          <span class="nf-head intro intro-3"><span class="l-pt">Ops! Esse caminho não estava previsto na jornada.</span><span class="l-en" lang="en">Well, this wasn’t part of the user flow.</span></span>
+        </h1>
+        <p class="nf-lede intro intro-4"><span class="l-pt">Esta página não existe, mas ainda há um caminho de volta.</span><span class="l-en" lang="en">Looks like you’ve taken an unexpected route. This page doesn’t exist, but there’s still a way back.</span></p>
+        <a class="cta intro intro-5" href="/" data-en-href="/en/"><span class="l-pt">Voltar para o início</span><span class="l-en" lang="en">Back to homepage</span> <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+
+      <!-- Fluxo abstrato: a jornada planejada segue em frente (tracejado), mas o caminho desvia para o nó 404;
+           uma rota tracejada volta ao início. Decorativo: o texto ao lado já diz o mesmo. -->
+      <div class="nf-flow" aria-hidden="true">
+        <svg class="flow" viewBox="0 60 560 280" focusable="false">
+          <g class="flow-ghost">
+            <path class="flow-ghost-line" d="M300 120 H530"></path>
+            <circle class="ghost-node" cx="420" cy="120" r="5"></circle>
+            <circle class="ghost-node" cx="530" cy="120" r="5"></circle>
+            <text x="420" y="96" text-anchor="middle"><tspan class="l-pt">Contato</tspan><tspan class="l-en">Contact</tspan></text>
+          </g>
+
+          <path class="flow-line flow-main" d="M60 120 H300" pathLength="1"></path>
+          <path class="flow-line flow-dev" d="M300 120 C372 120 372 262 444 262" pathLength="1"></path>
+
+          <g class="flow-back">
+            <path d="M444 262 C330 330 112 318 60 140"></path>
+            <path class="flow-back-tip" d="M54 151 L60 141 L66 151"></path>
+            <text x="229" y="326" text-anchor="middle"><tspan class="l-pt">Caminho de volta</tspan><tspan class="l-en">Way back</tspan></text>
+          </g>
+
+          <circle class="node node-1 node-start" cx="60" cy="120" r="6"></circle>
+          <circle class="node node-2" cx="180" cy="120" r="6"></circle>
+          <circle class="node node-3" cx="300" cy="120" r="6"></circle>
+          <text class="flow-label label-1" x="60" y="96" text-anchor="middle"><tspan class="l-pt">Início</tspan><tspan class="l-en">Home</tspan></text>
+          <text class="flow-label label-2" x="180" y="96" text-anchor="middle"><tspan class="l-pt">Projetos</tspan><tspan class="l-en">Projects</tspan></text>
+          <text class="flow-label label-3" x="300" y="96" text-anchor="middle">Case</text>
+
+          <circle class="lost-pulse" cx="444" cy="262" r="7"></circle>
+          <circle class="lost-node" cx="444" cy="262" r="7"></circle>
+          <text class="lost-label" x="462" y="267">404</text>
+        </svg>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato" data-en-id="contact" class="foot" aria-label="Contato" data-en-label="Contact">
+    <div class="wrap foot-in">
+      <span>© 2026 Evelyn Souza<span class="credit"><span class="credit-sep"> | </span><span class="l-pt">Feito com vibe coding e Claude Code.</span><span class="l-en" lang="en">Built with vibe coding and Claude Code.</span></span></span>
+      <div class="foot-links">
+        <a href="mailto:evelynsouzalves@gmail.com" data-en="Email ↗">E-mail <span aria-hidden="true">↗</span></a>
+        <a href="https://www.linkedin.com/in/evelynsalves" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </footer>
+</div>
+</div>
+<script>
+/* Versão em inglês: troca textos, links, ids e rótulos marcados com data-en* (o <head> já definiu lang="en").
+   Roda antes do main.js, que lê o lang da página. */
+(function () {
+  if (!document.documentElement.classList.contains('is-en')) return;
+  function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+  each('[data-en]', function (el) {
+    var v = el.getAttribute('data-en');
+    if (/ ↗$/.test(v)) { el.innerHTML = v.slice(0, -2) + ' <span aria-hidden="true">↗</span>'; }
+    else el.textContent = v;
+  });
+  each('[data-en-href]', function (el) { el.setAttribute('href', el.getAttribute('data-en-href')); });
+  each('[data-en-label]', function (el) { el.setAttribute('aria-label', el.getAttribute('data-en-label')); });
+  each('[data-en-id]', function (el) { el.id = el.getAttribute('data-en-id'); });
+  var site = document.querySelector('.site');
+  if (site) site.id = 'top';
+  each('.lang a', function (el) {
+    if (el.getAttribute('data-lang') === 'en') el.setAttribute('aria-current', 'true');
+    else el.removeAttribute('aria-current');
+  });
+})();
+</script>
+<script>
+/* Menu mobile: tocar no véu atrás do painel fecha o menu pelo próprio botão do main.js
+   (mesmo caminho do botão de fechar; Esc continua igual). */
+document.addEventListener('click', function (e) {
+  var site = document.querySelector('.site');
+  if (site && e.target === site && site.classList.contains('menu-open')) {
+    var btn = document.querySelector('[data-click="toggle-menu"]');
+    if (btn) btn.click();
+  }
+});
+</script>
+<script src="/js/main.js?v=20261202"></script>
+</body>
+</html>
