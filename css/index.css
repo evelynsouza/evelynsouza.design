@@ -105,6 +105,14 @@ body{margin:0}
 /* Imagens de capa dos cases: mostram a composição inteira, com fundo da própria imagem */
 .media img.fit-contain-light{object-fit:contain;background:#F4EEE4}
 .media img.fit-phone{object-fit:contain;object-position:50% 100%;padding-top:7%;background:#131211}
+/* Card NPS: uma imagem por tema, trocada pela mesma classe .is-dark do botão de tema; imagem 16:9 inteira no quadro 16:10, com o fundo da própria imagem */
+.media img.nps-card-light,.media img.nps-card-dark{object-fit:contain}
+.media img.nps-card-light{background:#F5EDE6}
+.media img.nps-card-dark{display:none;background:#0E0D0C}
+.is-dark .media img.nps-card-light{display:none}
+.is-dark .media img.nps-card-dark{display:block}
+/* Card NPS no tema claro: contorno de 1px sobre a imagem, nos limites do quadro, para separar o fundo claro da imagem do fundo da página */
+.site:not(.is-dark) .media:has(img.nps-card-light)::after{content:"";position:absolute;inset:0;border:1px solid rgba(23,23,21,.1);border-radius:inherit;pointer-events:none}
 .media-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:4px;padding:16px;text-align:center;transition:transform .9s var(--ease)}
 .media-ph strong{font-size:14px;font-weight:600;color:var(--ink-2)}
 .media-ph span{font-size:12px;color:var(--muted)}

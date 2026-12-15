@@ -6,8 +6,8 @@
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<title>Evelyn Souza | NPS: AI-Powered NPS Analysis</title>
-<meta name="description" content="Toro Investimentos case study: how I turned the manual tagging of NPS comments into an AI workflow (Google AI Studio, Claude, and NotebookLM), cutting operational effort and expanding voice-of-the-customer analysis.">
+<title>Evelyn Souza | AI-powered NPS analysis</title>
+<meta name="description" content="From manual NPS comment classification to structured customer insights.">
 <meta name="author" content="Evelyn Souza">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://evelynsouza.design/en/case-nps-ai">
@@ -19,20 +19,20 @@
 <meta property="og:locale:alternate" content="pt_BR">
 <meta property="og:site_name" content="Evelyn Souza">
 <meta property="og:title" content="AI-powered NPS analysis">
-<meta property="og:description" content="From manually tagging customer feedback to an AI-powered analysis workflow.">
+<meta property="og:description" content="From manual NPS comment classification to structured customer insights.">
 <meta property="og:url" content="https://evelynsouza.design/en/case-nps-ai">
-<meta property="og:image" content="https://evelynsouza.design/assets/images/nps-hero-fluxo-en.png">
-<meta property="og:image:width" content="1918">
-<meta property="og:image:height" content="820">
-<meta property="og:image:alt" content="NPS analysis workflow using Google AI Studio, Claude, and NotebookLM.">
+<meta property="og:image" content="https://evelynsouza.design/assets/images/nps-og-capa-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AI-powered NPS analysis: a workflow in which Claude classifies comments, analyzes them, and generates monthly reports, and NotebookLM organizes the history for the team to query.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "AI-powered NPS analysis: automating NPS feedback tagging",
-  "description": "From manually tagging customer feedback to an AI-powered analysis workflow.",
-  "image": "https://evelynsouza.design/assets/images/nps-hero-fluxo-en.png",
+  "headline": "AI-powered NPS analysis: from manual NPS comment classification to structured customer insights",
+  "description": "From manual NPS comment classification to structured customer insights.",
+  "image": "https://evelynsouza.design/assets/images/nps-og-capa-en.png",
   "url": "https://evelynsouza.design/en/case-nps-ai",
   "inLanguage": "en",
   "author": { "@type": "Person", "@id": "https://evelynsouza.design/#person", "name": "Evelyn Souza", "url": "https://evelynsouza.design/" },
@@ -41,7 +41,7 @@
 </script>
 <link rel="preload" href="../assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../css/navegacao.css?v=20261212">
-<link rel="stylesheet" href="../css/case-nps-com-ia.css?v=20261206e">
+<link rel="stylesheet" href="../css/case-nps-com-ia.css?v=20261214f">
 </head>
 <body>
 <div class="shell">
@@ -73,162 +73,287 @@
     <header class="wrap" aria-labelledby="case-title">
       <a class="back intro" href="/en/"><span class="arr" aria-hidden="true">←</span> All projects</a>
       <div class="grid open">
-        <p class="eyebrow intro intro-2" style="grid-column: 1 / -1"><span class="n">Case 01</span><span>Toro Investimentos / Santander Corretora</span><span>NPS automation</span></p>
+        <p class="eyebrow intro intro-2 open-eyebrow"><span class="n">Case 01</span><span>Toro Investimentos / Santander Corretora</span><span>NPS automation</span></p>
         <h1 id="case-title" class="open-title intro intro-2">AI-powered NPS analysis</h1>
-        <p class="open-sub intro intro-3">I turned a manual, recurring feedback-tagging process into an <span class="nw">AI-powered</span> workflow, reducing operational effort and opening up new ways to analyze the voice of the customer.</p>
+        <div class="hero-body intro intro-3">
+          <p class="open-sub">From manual NPS comment classification to structured customer insights.</p>
+          <p class="hero-lede">I turned a recurring, manual NPS analysis into an AI workflow that structures feedback, surfaces patterns, and produces reports on the customer experience.</p>
+        </div>
+        <div class="facts intro intro-3">
+          <dl class="facts-list">
+            <div><dt>My role</dt><dd>Opportunity, concept, experimentation, workflow design, and validation.</dd></div>
+            <div><dt>Tools</dt><dd>Claude and NotebookLM</dd></div>
+          </dl>
+          <div class="kpis">
+            <p class="kpi"><b>~4h</b><span>of manual classification per week</span></p>
+            <p class="kpi is-ai"><b>5–10 min</b><span>from analysis to monthly report generation</span></p>
+          </div>
+        </div>
       </div>
-      <div class="cover is-flow intro intro-4">
-        <picture><source type="image/webp" srcset="../assets/images/webp/nps-hero-fluxo-en-480.webp 480w, ../assets/images/webp/nps-hero-fluxo-en-800.webp 800w, ../assets/images/webp/nps-hero-fluxo-en-1200.webp 1200w, ../assets/images/webp/nps-hero-fluxo-en-1600.webp 1600w, ../assets/images/webp/nps-hero-fluxo-en-1918.webp 1918w" sizes="(max-width: 1440px) 96vw, 1320px"><img src="../assets/images/nps-hero-fluxo-en.png" alt="NPS analysis workflow: customer comments go into Google AI Studio, which classifies them by group, category, and sentiment; Claude analyzes patterns and generates insights; NotebookLM consolidates the voice-of-the-customer knowledge base. On the right, sample classifications by Group, Category, and Sentiment, with illustrative percentages." width="1918" height="820" fetchpriority="high"></picture>
-      </div>
-      <p class="cap intro intro-4">Illustration of the workflow. The comments and percentages shown are sample data.</p>
+
+      <!-- Workflow diagram (HTML/SVG) -->
+      <figure class="dia intro intro-4" aria-labelledby="dia-cap">
+        <figcaption id="dia-cap" class="sr-only">Solution workflow: NPS comments are consolidated in a spreadsheet; Claude classifies them by group, category, and sentiment, analyzes the results, and generates the monthly report; NotebookLM organizes the reports and their history for the team to query.</figcaption>
+        <div class="dia-tools" aria-hidden="true">
+          <span class="dia-tool t-src">Spreadsheet</span>
+          <span class="dia-tool t-claude">Claude</span>
+          <span class="dia-tool t-nb">NotebookLM</span>
+        </div>
+        <ol class="dia-steps">
+          <li class="dia-step">
+            <div class="dia-vis" aria-hidden="true">
+              <svg viewBox="0 0 132 84" class="sv"><rect class="sv-box" x="1" y="1" width="130" height="82" rx="4"/><rect class="sv-head" x="1.5" y="1.5" width="129" height="15" rx="3"/><path class="sv-ln" d="M1 30h130M1 44h130M1 58h130M1 72h130M42 1v82M92 1v82"/><path class="sv-txt" d="M8 23h26M8 37h20M8 51h28M8 65h18M49 23h34M49 37h28M49 51h36M49 65h24"/><path class="sv-txt sv-txt-strong" d="M99 23h22M99 37h16M99 51h24M99 65h18"/></svg>
+            </div>
+            <span class="dia-n"><span class="idx">01</span><span class="dia-tool-inline">Spreadsheet</span></span>
+            <p class="dia-h">NPS comments</p>
+            <p>Consolidated in a spreadsheet.</p>
+          </li>
+          <li class="dia-step is-claude">
+            <div class="dia-vis" aria-hidden="true">
+              <ul class="chips"><li><i class="dot d1"></i>Group</li><li><i class="dot d2"></i>Category</li><li><i class="dot d3"></i>Sentiment</li></ul>
+            </div>
+            <span class="dia-n"><span class="idx">02</span><span class="dia-tool-inline">Claude</span></span>
+            <p class="dia-h">Classification</p>
+            <p>By group, category, and sentiment.</p>
+          </li>
+          <li class="dia-step is-claude">
+            <div class="dia-vis" aria-hidden="true">
+              <svg viewBox="0 0 132 84" class="sv"><rect class="sv-box" x="1" y="1" width="130" height="82" rx="4"/><path class="sv-txt sv-txt-strong" d="M10 14h48"/><path class="sv-txt" d="M10 24h30"/><rect class="sv-acc" x="10" y="36" width="58" height="7" rx="1.5"/><rect class="sv-bar" x="10" y="50" width="44" height="7" rx="1.5"/><rect class="sv-bar" x="10" y="64" width="30" height="7" rx="1.5"/><circle class="sv-ring" cx="101" cy="52" r="17"/><circle class="sv-ring-acc" cx="101" cy="52" r="17" pathLength="100" stroke-dasharray="39 61" transform="rotate(-90 101 52)"/></svg>
+            </div>
+            <span class="dia-n"><span class="idx">03</span><span class="dia-tool-inline">Claude</span></span>
+            <p class="dia-h">Analysis and monthly report</p>
+            <p>Analyzes the results and generates the monthly report.</p>
+          </li>
+          <li class="dia-step is-nb">
+            <div class="dia-vis" aria-hidden="true">
+              <svg viewBox="0 0 132 84" class="sv"><rect class="sv-box" x="22" y="22" width="52" height="60" rx="3"/><rect class="sv-box" x="12" y="12" width="52" height="60" rx="3"/><rect class="sv-box" x="2" y="2" width="52" height="60" rx="3"/><path class="sv-txt" d="M10 14h30M10 24h36M10 32h24M10 40h32"/><path class="sv-bubble" d="M74 18h50a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H92l-8 8v-8h-10a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6Z"/><circle class="sv-dot" cx="88" cy="34" r="2.4"/><circle class="sv-dot" cx="99" cy="34" r="2.4"/><circle class="sv-dot" cx="110" cy="34" r="2.4"/></svg>
+            </div>
+            <span class="dia-n"><span class="idx">04</span><span class="dia-tool-inline">NotebookLM</span></span>
+            <p class="dia-h">Organization and access</p>
+            <p>Reports and their history, open for the team to query.</p>
+          </li>
+        </ol>
+      </figure>
     </header>
 
-    <!-- My role -->
-    <section class="wrap role" aria-labelledby="role-title">
-      <div class="grid role-in reveal">
-        <h2 id="role-title" class="label role-label">My role</h2>
-        <p class="role-text">I identified the opportunity to automate NPS comment analysis using AI and took the initiative to turn it into a solution. I designed the approach, structured the classification logic, and developed the process to automate comment categorization. From identifying the problem to implementing the solution, I drove the initiative end to end.</p>
-      </div>
-    </section>
-
-    <!-- 01 Context and problem -->
-    <section class="wrap sec" aria-labelledby="ctx-title">
+    <!-- 01 The problem and the opportunity -->
+    <section class="wrap sec s-prob" aria-labelledby="prob-title">
       <hr class="sec-rule">
       <div class="grid">
-        <div class="prob-text reveal">
-          <p class="eyebrow"><span class="n">01</span><span>Context and problem</span></p>
-          <h2 id="ctx-title" class="h2"><span class="s">Too much time tagging.</span> <span class="s">Too little time analyzing.</span></h2>
-          <p class="lede">Every week, NPS comments had to be read and tagged by hand before any analysis could begin.</p>
-          <span class="label">Manual tagging</span>
-          <ol class="numlist">
-            <li><span class="idx">01</span><span>Reading and tagging done 100% by hand.</span></li>
-            <li><span class="idx">02</span><span>A weekly, repetitive process.</span></li>
-            <li><span class="idx">03</span><span>Hard to keep the routine up to date.</span></li>
-          </ol>
+        <div class="sec-head reveal">
+          <p class="eyebrow"><span class="n">01</span><span>The problem and the opportunity</span></p>
+          <h2 id="prob-title" class="h2">Plenty of feedback, too little time to turn it into insight.</h2>
         </div>
-        <div class="prob-nums reveal">
-          <div class="num"><b>~380</b><span>comments per week</span></div>
-          <div class="num"><b>~4h</b><span>per week to tag them by hand</span></div>
+        <div class="prob-copy reveal">
+          <p class="lead-p">I was responsible for manually classifying the comments from our NPS surveys. The volume of responses called for a weekly review: leaving it all for the end of the month wasn’t feasible.</p>
+          <p>Each cycle, I read the comments and sorted them into groups and categories to identify the main topics customers were raising.</p>
+          <p>This operational work took up time that could have gone into investigating problems and finding ways to improve the experience.</p>
+          <p>That’s where the opportunity came from: using AI to reduce the manual work and turn feedback into structured, actionable information.</p>
         </div>
-      </div>
-      <figure class="shot wide-shot reveal">
-        <picture><source type="image/webp" srcset="../assets/images/webp/nps-planilha-manual-480.webp 480w, ../assets/images/webp/nps-planilha-manual-800.webp 800w, ../assets/images/webp/nps-planilha-manual-1200.webp 1200w, ../assets/images/webp/nps-planilha-manual-1373.webp 1373w" sizes="(max-width: 1440px) 96vw, 1320px"><img src="../assets/images/nps-planilha-manual.jpg" width="1373" height="744" alt="Spreadsheet of NPS comments tagged by hand in the Group and Category columns. Customer comments are blurred." loading="lazy"></picture>
-        <figcaption class="cap">Example of manually tagged comments (in Portuguese).</figcaption>
-      </figure>
-    </section>
-
-    <!-- 02 Solution and experimentation -->
-    <section class="wrap sec" aria-labelledby="sol-title">
-      <hr class="sec-rule">
-      <div class="grid">
-        <div class="sol-head reveal">
-          <p class="eyebrow"><span class="n">02</span><span>Solution and experimentation</span></p>
-          <h2 id="sol-title" class="h2">From manual tagging to an AI workflow.</h2>
-          <p class="lede">The idea was to automate NPS tagging with Google AI Studio, using a CSV file as input. The AI reads, interprets, and classifies each comment by:</p>
-          <ul class="classes" aria-label="Classifications">
-            <li>Group</li>
-            <li>Category</li>
-            <li>Sentiment</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="grid prompt">
-        <figure class="shot prompt-shot panel reveal">
-          <picture><source type="image/webp" srcset="../assets/images/webp/nps-prompt-estruturado-480.webp 480w, ../assets/images/webp/nps-prompt-estruturado-800.webp 800w, ../assets/images/webp/nps-prompt-estruturado-1162.webp 1162w" sizes="(max-width: 960px) 86vw, (max-width: 1440px) 32vw, 460px"><img src="../assets/images/nps-prompt-estruturado.jpg" width="1162" height="920" alt="Excerpt of the structured prompt, showing the Context and Goal sections. The text is blurred." loading="lazy"></picture>
-        </figure>
-        <div class="prompt-text reveal">
-          <span class="label">The prompt</span>
-          <h3 class="h3"><span class="s">AI needs clear guidance.</span> <span class="s">The prompt defines how it should analyze.</span></h3>
-          <dl class="deflist">
-            <div><dt>Context</dt><dd>Who the AI is, what the product is, and what the project aims to achieve.</dd></div>
-            <div><dt>Goal</dt><dd>Exactly what the AI should classify and how it should return the results.</dd></div>
-            <div><dt>Rules</dt><dd>Boundaries, constraints, and how to handle ambiguous cases.</dd></div>
-            <div><dt>Examples</dt><dd>Real samples of correct classifications to calibrate the output.</dd></div>
-          </dl>
-          <p class="note">More context = better results.</p>
-        </div>
-      </div>
-
-      <div class="grid iter">
-        <div class="iter-text reveal">
-          <span class="label">Refinement process</span>
-          <h3 class="h3">Iterations</h3>
-          <p class="lede"><span class="s">Early results were inconsistent.</span> <span class="s">The prompt went through several rounds of testing and refinement until the classifications were consistent.</span></p>
-        </div>
-        <div class="iter-shots panel reveal">
-          <figure>
-            <picture><source type="image/webp" srcset="../assets/images/webp/nps-primeiro-prompt-480.webp 480w, ../assets/images/webp/nps-primeiro-prompt-800.webp 800w, ../assets/images/webp/nps-primeiro-prompt-1159.webp 1159w" sizes="(max-width: 600px) 80vw, (max-width: 960px) 42vw, 330px"><img src="../assets/images/nps-primeiro-prompt.jpg" width="1159" height="1263" alt="First prompt sent, asking for help classifying an NPS spreadsheet into Groups and Categories, followed by the list of groups. The text is blurred." loading="lazy"></picture>
-            <figcaption class="cap">The first prompt.</figcaption>
+        <div class="prob-media reveal">
+          <figure class="shot sheet">
+            <img src="../assets/images/nps-planilha-manual-desfocada.jpg" srcset="../assets/images/nps-planilha-manual-desfocada-480.jpg 480w, ../assets/images/nps-planilha-manual-desfocada-800.jpg 800w, ../assets/images/nps-planilha-manual-desfocada-1200.jpg 1200w, ../assets/images/nps-planilha-manual-desfocada.jpg 1373w" sizes="(max-width: 960px) 92vw, (max-width: 1440px) 56vw, 790px" width="1373" height="744" alt="Manual classification spreadsheet with columns for score, classification, customer comment, group, and category. Customer comments are blurred." loading="lazy">
+            <figcaption class="cap">Example of the structure used to classify NPS comments by hand (in Portuguese).</figcaption>
           </figure>
-          <figure>
-            <picture><source type="image/webp" srcset="../assets/images/webp/nps-resultados-aleatorios-480.webp 480w, ../assets/images/webp/nps-resultados-aleatorios-800.webp 800w, ../assets/images/webp/nps-resultados-aleatorios-1188.webp 1188w" sizes="(max-width: 600px) 80vw, (max-width: 960px) 42vw, 330px"><img src="../assets/images/nps-resultados-aleatorios.jpg" width="1188" height="1309" alt="Spreadsheet returned in the first attempts, with columns filled in at random. The content is blurred." loading="lazy"></picture>
-            <figcaption class="cap">Early results, with fields filled in at random.</figcaption>
-          </figure>
+          <p class="metric"><b>~4h</b><span><strong>per week</strong> Time spent on manual classification.</span></p>
         </div>
+      </div>
+      <div class="grid challenge reveal">
+        <p class="label challenge-label">The challenge</p>
+        <p class="challenge-q">How could we process a larger volume of comments, identify patterns, and produce consistent analyses without relying on fully manual classification?</p>
       </div>
     </section>
 
-    <!-- 03 Evolution -->
-    <section class="wrap sec" aria-labelledby="evo-title">
+    <!-- 02 The solution I built -->
+    <section class="wrap sec s-sol" aria-labelledby="sol-title">
       <hr class="sec-rule">
       <div class="grid">
-        <div class="evo-head reveal">
-          <p class="eyebrow"><span class="n">03</span><span>Evolution</span></p>
-          <h2 id="evo-title" class="h2">Tagging was just the beginning.</h2>
-          <p class="lede">Once tagging was automated, the workflow gained new stages. Each tool took on a specific role, from organizing comments to making the data accessible.</p>
+        <div class="sec-head reveal">
+          <p class="eyebrow"><span class="n">02</span><span>The solution I built</span></p>
+          <h2 id="sol-title" class="h2">I tested, evaluated, and refined the approach until the workflow was consistent.</h2>
         </div>
       </div>
-      <ol class="flow">
-        <li class="reveal">
-          <span class="label">01 · Classification</span>
-          <h3>Google AI Studio</h3>
-          <p>Classifies comments by group, category, and sentiment.</p>
+      <ol class="steps">
+        <li class="step reveal">
+          <figure class="step-frame">
+            <img src="../assets/images/nps-primeiro-prompt-desfocado-800.jpg" srcset="../assets/images/nps-primeiro-prompt-desfocado-480.jpg 480w, ../assets/images/nps-primeiro-prompt-desfocado-800.jpg 800w, ../assets/images/nps-primeiro-prompt-desfocado.jpg 1159w" sizes="(max-width: 600px) 78vw, (max-width: 1440px) 30vw, 420px" width="1159" height="1263" alt="First request sent to classify the NPS spreadsheet into groups and categories. The text is blurred." loading="lazy">
+          </figure>
+          <p class="step-lbl"><span class="idx">01</span><span>First attempt</span></p>
+          <p class="step-txt">I started by exploring how AI could automate comment classification.</p>
         </li>
-        <li class="reveal">
-          <span class="label">02 · Analysis</span>
-          <h3>Claude</h3>
-          <p>Takes the analysis further: identifies patterns and trends, pulls together the key insights, and suggests actions for each category.</p>
+        <li class="step reveal">
+          <figure class="step-frame">
+            <picture><source type="image/webp" srcset="../assets/images/webp/nps-resultados-aleatorios-480.webp 480w, ../assets/images/webp/nps-resultados-aleatorios-800.webp 800w, ../assets/images/webp/nps-resultados-aleatorios-1188.webp 1188w" sizes="(max-width: 600px) 78vw, (max-width: 1440px) 30vw, 420px"><img src="../assets/images/nps-resultados-aleatorios.jpg" width="1188" height="1309" alt="Spreadsheet returned on the first attempt, with columns filled in inconsistently. The content is blurred." loading="lazy"></picture>
+          </figure>
+          <p class="step-lbl"><span class="idx">02</span><span>Inconsistent results</span></p>
+          <p class="step-txt">The results were inconsistent: simply asking for the feedback to be categorized wasn’t enough.</p>
         </li>
-        <li class="reveal">
-          <span class="label">03 · Data access</span>
-          <h3>NotebookLM</h3>
-          <p>Consolidates the reports into an interactive knowledge base where designers, PMs, and stakeholders can ask questions and get answers grounded in what users actually said.</p>
+        <li class="step is-final reveal">
+          <figure class="step-frame">
+            <img src="../assets/images/nps-instrucoes-refinadas-desfocado-800.jpg" srcset="../assets/images/nps-instrucoes-refinadas-desfocado-480.jpg 480w, ../assets/images/nps-instrucoes-refinadas-desfocado-800.jpg 800w, ../assets/images/nps-instrucoes-refinadas-desfocado.jpg 1162w" sizes="(max-width: 600px) 78vw, (max-width: 1440px) 30vw, 420px" width="1162" height="920" alt="Excerpt of the refined instructions. The text is blurred." loading="lazy">
+          </figure>
+          <p class="step-lbl"><span class="idx">03</span><span>Refining the approach</span></p>
+          <p class="step-txt">I refined the instructions and set clearer criteria to guide how Claude interpreted the comments.</p>
         </li>
       </ol>
-      <p class="note evo-note reveal">The analysis prompt is tailored to each question being explored: the more context it has about the product and the goal, the sharper and more actionable the insights.</p>
+      <p class="cap steps-cap reveal">Real screenshots from the process, with the content blurred.</p>
+      <div class="grid dims reveal">
+        <p class="dims-intro">Classification came to follow three dimensions:</p>
+        <dl class="dims-list">
+          <div><dt>Group</dt><dd>The broader area or theme the feedback relates to.</dd></div>
+          <div><dt>Category</dt><dd>The specific subject identified in the comment.</dd></div>
+          <div><dt>Sentiment</dt><dd>Whether the customer’s perception is positive, negative, or inconclusive.</dd></div>
+        </dl>
+      </div>
+      <p class="note sol-note reveal">Classification quality depended on clear criteria, enough context, and a well-defined output structure.</p>
+    </section>
 
-      <div class="safe reveal">
-        <div class="safe-text">
-          <span class="label">Data security</span>
-          <h3>Sensitive information is removed before any file is sent to AI tools.</h3>
-          <p>This process applies to both Google AI Studio and Claude.</p>
+    <!-- 03 From analysis to insight -->
+    <section class="wrap sec s-rep" aria-labelledby="rep-title">
+      <hr class="sec-rule">
+      <div class="grid">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><span class="n">03</span><span>From analysis to insight</span></p>
+          <h2 id="rep-title" class="h2">Claude transformed monthly customer feedback into structured analyses and reports.</h2>
         </div>
-        <ol class="safe-steps">
-          <li><span class="idx">01</span><b>Raw data</b><span class="d">Original file with every field.</span></li>
-          <li><span class="idx">02</span><b>Sensitive data removed</b><span class="d">Anything that could identify the customer.</span></li>
-          <li><span class="idx">03</span><b>Clean file</b><span class="d">Only the score, classification, and comment remain.</span></li>
-          <li><span class="idx">04</span><b>Upload to AI</b><span class="d">No personal data.</span></li>
-        </ol>
+        <div class="rep-intro reveal">
+          <p>Every month, Claude processed the consolidated spreadsheet: it classified the comments, analyzed the results, and generated a report with a quantitative and qualitative view of the feedback.</p>
+        </div>
+      </div>
+
+      <div class="grid rep">
+        <figure class="report reveal" aria-labelledby="rep-cap">
+          <div class="paper">
+            <div class="paper-head">
+              <div>
+                <p class="paper-kicker">Voice of the customer · NPS</p>
+                <p class="paper-title">Monthly report 03</p>
+              </div>
+              <span class="paper-tag">Illustrative</span>
+            </div>
+            <ul class="paper-toc" aria-label="Report structure">
+              <li>Executive summary</li><li>Quantitative overview</li><li>Thematic analysis</li><li>Strategic insights</li><li>Voice of the customer</li><li>Conclusions and recommendations</li>
+            </ul>
+            <div class="paper-grid">
+              <section class="rb" aria-label="1. Quantitative overview">
+                <h3 class="rb-h"><span class="mk" aria-hidden="true">1</span>Quantitative overview</h3>
+                <p class="rb-sub">Comment sentiment</p>
+                <div class="stack" aria-hidden="true"><span class="s-pos" style="width:44%"></span><span class="s-neg" style="width:39%"></span><span class="s-inc" style="width:17%"></span></div>
+                <ul class="legend">
+                  <li><b>44%</b><span><i class="sw s-pos"></i>Positive</span></li>
+                  <li><b>39%</b><span><i class="sw s-neg"></i>Negative</span></li>
+                  <li><b>17%</b><span><i class="sw s-inc"></i>Inconclusive</span></li>
+                </ul>
+              </section>
+              <section class="rb" aria-label="2. Themes and categories">
+                <h3 class="rb-h"><span class="mk" aria-hidden="true">2</span>Themes and categories</h3>
+                <p class="rb-sub">Most mentioned groups</p>
+                <ul class="bars">
+                  <li><span class="bl">Experience and usability</span><span class="bt"><i class="is-top" style="width:100%"></i></span><b>26%</b></li>
+                  <li><span class="bl">Investments</span><span class="bt"><i style="width:73%"></i></span><b>19%</b></li>
+                  <li><span class="bl">Customer service</span><span class="bt"><i style="width:58%"></i></span><b>15%</b></li>
+                  <li><span class="bl">Portfolio</span><span class="bt"><i style="width:46%"></i></span><b>12%</b></li>
+                  <li><span class="bl">Reports and documents</span><span class="bt"><i style="width:35%"></i></span><b>9%</b></li>
+                </ul>
+              </section>
+              <section class="rb" aria-label="3. Key learnings">
+                <h3 class="rb-h"><span class="mk" aria-hidden="true">3</span>Key learnings</h3>
+                <ul class="learn">
+                  <li>Negative usability comments center on finding information within the app.</li>
+                  <li>Mentions of customer service are mostly positive when the question is resolved on first contact.</li>
+                </ul>
+                <blockquote class="voice"><p>“I’d like to find my statement in fewer clicks.”</p><span>Fictitious comment</span></blockquote>
+              </section>
+              <section class="rb" aria-label="4. Recommendations">
+                <h3 class="rb-h"><span class="mk" aria-hidden="true">4</span>Recommendations</h3>
+                <ol class="recs">
+                  <li>Review how the statements and documents area is organized.</li>
+                  <li>Investigate pain points when moving between portfolio and investments.</li>
+                  <li>Track the Customer service theme in the next cycle.</li>
+                </ol>
+              </section>
+            </div>
+          </div>
+          <figcaption id="rep-cap" class="cap">Illustrative representation — structure based on the real reports; data and examples are fictitious.</figcaption>
+        </figure>
+
+        <div class="annot reveal">
+          <p class="label annot-label">The reports brought together different perspectives on the customer experience:</p>
+          <ol class="annot-list">
+            <li><span class="mk" aria-hidden="true">1</span><div><h3>Quantitative overview</h3><p>Feedback distribution, percentages, and charts.</p></div></li>
+            <li><span class="mk" aria-hidden="true">2</span><div><h3>Thematic analysis</h3><p>The groups and categories that came up most in the comments.</p></div></li>
+            <li><span class="mk" aria-hidden="true">3</span><div><h3>Patterns and trends</h3><p>Recurring topics, reported problems, and customer perceptions.</p></div></li>
+            <li><span class="mk" aria-hidden="true">4</span><div><h3>Insights and recommendations</h3><p>A synthesis of learnings and opportunities that could inform product discussions.</p></div></li>
+          </ol>
+          <p class="note annot-note">To keep an eye on quality, I manually reviewed a small sample of the classified comments. Adjustments were rarely needed.</p>
+        </div>
+      </div>
+      <p class="bridge reveal">The output was no longer a categorized spreadsheet but a structured report, which made the feedback easier to understand and opportunities easier to spot.</p>
+    </section>
+
+    <!-- 04 Shared knowledge -->
+    <section class="wrap sec s-kb" aria-labelledby="kb-title">
+      <hr class="sec-rule">
+      <div class="grid">
+        <div class="sec-head reveal">
+          <p class="eyebrow"><span class="n">04</span><span>Shared knowledge</span></p>
+          <h2 id="kb-title" class="h2">Making insights accessible to the entire team.</h2>
+        </div>
+      </div>
+      <div class="grid kb">
+        <figure class="nb reveal" aria-labelledby="nb-cap">
+          <div class="nb-app">
+            <div class="nb-bar">
+              <span class="nb-app-name">NotebookLM</span>
+              <span class="nb-name">Voice of the customer · NPS reports</span>
+              <span class="paper-tag nb-tag">Demo</span>
+            </div>
+            <div class="nb-src">
+              <p class="nb-h">Sources <span>Report history</span></p>
+              <ol class="nb-docs">
+                <li><span class="ref">1</span>Monthly report 01</li>
+                <li><span class="ref">2</span>Monthly report 02</li>
+                <li class="is-new"><span class="ref">3</span>Monthly report 03<em>new</em></li>
+              </ol>
+            </div>
+            <div class="nb-chat">
+              <p class="nb-q">Which themes came up most often across the monthly reports?</p>
+              <div class="nb-a">
+                <p>The most recurring themes were <b>Experience and usability</b>, among the top themes in every <span class="nw">report <span class="ref">1</span><span class="ref">2</span><span class="ref">3</span>,</span> <b>Investments</b> <span class="nw"><span class="ref">1</span><span class="ref">3</span>,</span> and <b>Customer service</b> <span class="nw"><span class="ref">2</span>.</span></p>
+                <p>On usability, comments center on finding information within the <span class="nw">app <span class="ref">2</span><span class="ref">3</span>.</span></p>
+              </div>
+            </div>
+          </div>
+          <figcaption id="nb-cap" class="cap">Illustrative demo: the question, answer, and reports are fictitious, not a real team query.</figcaption>
+        </figure>
+        <div class="kb-copy reveal">
+          <p class="lead-p">Beyond generating the reports, it was important to make the knowledge built up over the months easy for the team to access.</p>
+          <p>To do that, I used NotebookLM as a repository for the monthly reports. The team could browse past reports and ask questions directly, without having to find and read each report.</p>
+          <p>As a result, the solution expanded not only our capacity for analysis but also access to what we were learning about the voice of the customer.</p>
+        </div>
       </div>
     </section>
 
-    <!-- 04 Results -->
+    <!-- 05 Results and impact -->
     <section class="res-band" aria-labelledby="res-title">
       <div class="wrap">
-        <div class="reveal">
-          <p class="eyebrow"><span class="n">04</span><span>Results</span></p>
-          <h2 id="res-title" class="h2"><span class="s">Less operational effort.</span> <span class="s">More room for insights.</span></h2>
+        <div class="grid">
+          <div class="sec-head reveal">
+            <p class="eyebrow"><span class="n">05</span><span>Results and impact</span></p>
+            <h2 id="res-title" class="h2"><span class="s">Less operational effort.</span> <span class="s">More capacity to turn feedback into insight.</span></h2>
+          </div>
         </div>
-        <p class="ba-cap reveal">Weekly time to tag the same volume of about 380 comments</p>
-        <div class="ba reveal">
-          <p class="ba-item ba-before"><b>~4h</b><span>Before: manual tagging</span></p>
-          <span class="ba-arrow" aria-hidden="true">→</span>
-          <p class="ba-item ba-after"><b>~5–10 min</b><span>With AI: automated tagging</span></p>
+        <div class="grid res-kpis reveal">
+          <p class="res-kpi"><span class="scope">Manual classification · weekly</span><b>~4 hours</b><span class="cap-k">Time spent manually classifying comments each week.</span></p>
+          <p class="res-kpi is-ai"><span class="scope">Automated process · monthly</span><b>5–10 minutes</b><span class="cap-k">Time the automated process takes, from analysis to monthly report generation.</span></p>
         </div>
-        <div class="res-text reveal">
-          <p class="lead">Tagging became automated, significantly reducing manual effort.</p>
-          <p>With less time spent tagging, there's more room to dig deeper into the voice of the customer and support product decisions with richer context.</p>
+        <dl class="outs reveal">
+          <div><dt>Human review by sampling</dt><dd>A sample of the classified comments was checked by hand; adjustments were rarely needed.</dd></div>
+          <div><dt>History open to the team</dt><dd>Monthly reports organized in NotebookLM, available for the team to consult.</dd></div>
+        </dl>
+        <div class="res-close reveal">
+          <p class="lead">More than automating a task, the initiative changed how feedback was organized, analyzed, and shared.</p>
+          <p>Recurring manual effort gave way to a structured workflow that expanded my capacity to investigate and gave the team a more accessible source of learning about the voice of the customer.</p>
         </div>
       </div>
     </section>
