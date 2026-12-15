@@ -13,6 +13,23 @@
    e o "elástico" da rolagem mostram o fundo do html, que por padrão é branco. */
 html{background:#171715;transition:background-color .45s cubic-bezier(.22,.7,.2,1)}
 html:has(.site.is-dark){background:#0A0A09}
+/* Entrelinhas — sistema tipográfico compartilhado por todas as páginas.
+   A Manrope tem descendentes fundas (p, g, ç ≈ 0,26em) e acentos altos (é, ê ≈ 0,80em): abaixo de ~1,06
+   a descendente de uma linha encosta no acento da linha de baixo. Os valores garantem folga visível.
+   Display de uma linha só (+864%, 404., números) não usa estes tokens: não tem linha vizinha. */
+.site{
+  --lh-display:1.08;   /* títulos display com várias linhas: hero, abertura dos cases, destaques, contato */
+  --lh-title:1.12;     /* títulos de seção (H2) */
+  --lh-h3-lg:1.15;     /* H3 grandes (≥ 28px no desktop) */
+  --lh-h3:1.3;         /* H3 menores (18–26px) */
+  --lh-lead:1.3;       /* subtítulos e textos de destaque (20–36px, peso 500) */
+  --lh-body:1.6;       /* corpo */
+  --lh-body-long:1.65; /* corpo de leitura longa (Sobre e cases) */
+}
+/* Celulares: medida mais curta = mais linhas por título = mais pares de linhas onde pode haver colisão */
+@container site (max-width:600px){
+  .site{--lh-display:1.1;--lh-title:1.15;--lh-lead:1.35}
+}
 /* <picture> só escolhe o arquivo (WebP ou original); o layout continua sendo o do <img> */
 picture{display:contents}
 /* Seletor de idioma (PT EN) — grupo de preferências, junto do botão de tema, em todas as larguras.

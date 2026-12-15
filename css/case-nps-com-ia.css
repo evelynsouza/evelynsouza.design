@@ -43,7 +43,7 @@ body{margin:0}
 .eyebrow{margin:0;display:inline-flex;align-items:center;flex-wrap:wrap;gap:8px 14px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .eyebrow .n{color:var(--accent-ink);font-variant-numeric:tabular-nums}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
-.h2{margin:20px 0 0;font-size:clamp(30px,3.7cqi,56px);line-height:1.12;font-weight:600;letter-spacing:-.04em;text-wrap:balance}
+.h2{margin:20px 0 0;font-size:clamp(30px,3.7cqi,56px);line-height:var(--lh-title);font-weight:600;letter-spacing:-.04em;text-wrap:balance}
 .h2 .s{display:inline-block;text-wrap:balance}
 .label{display:block;margin:0;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sec{padding-top:var(--sec)}
@@ -96,10 +96,10 @@ body{margin:0}
 .back:hover .arr{transform:translateX(-4px)}
 .open{padding-top:clamp(32px,4cqi,64px)}
 .open-eyebrow{grid-column:1/-1}
-.open-title{grid-column:1/-1;margin:20px 0 0;font-size:clamp(52px,9cqi,150px);line-height:.94;font-weight:600;letter-spacing:-.055em;text-wrap:balance}
+.open-title{grid-column:1/-1;margin:20px 0 0;font-size:clamp(52px,9cqi,150px);line-height:var(--lh-display);font-weight:600;letter-spacing:-.055em;text-wrap:balance}
 /* Texto à esquerda (6 col.), ficha à direita (5 col.): a primeira dobra já responde contexto, atuação e resultado */
 .hero-body{grid-column:1/span 6;margin-top:clamp(28px,3.2cqi,48px)}
-.open-sub{margin:0;font-size:clamp(22px,2.2cqi,32px);line-height:1.2;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+.open-sub{margin:0;font-size:clamp(22px,2.2cqi,32px);line-height:var(--lh-lead);font-weight:500;letter-spacing:-.025em;text-wrap:balance}
 .hero-lede{margin:clamp(18px,1.8cqi,26px) 0 0;max-width:34em;font-size:clamp(17px,1.3cqi,18px);line-height:1.65;color:var(--ink-2);text-wrap:pretty}
 .facts{grid-column:8/-1;align-self:end;margin-top:clamp(28px,3.2cqi,48px)}
 .facts-list{margin:0}
@@ -158,7 +158,7 @@ body{margin:0}
 
 /* ---------- 01 O problema e a oportunidade ---------- */
 .prob-copy{grid-column:1/span 5;margin-top:clamp(36px,4cqi,56px)}
-.prob-copy p{margin:0 0 1.15em;font-size:17px;line-height:1.65;color:var(--ink-2);text-wrap:pretty}
+.prob-copy p{margin:0 0 1.15em;font-size:17px;line-height:var(--lh-body-long);color:var(--ink-2);text-wrap:pretty}
 .prob-copy p:last-child{margin-bottom:0}
 /* A planilha acompanha a leitura no desktop: fica presa ao topo enquanto o texto rola */
 .prob-media{grid-column:6/-1;align-self:start;margin-top:clamp(36px,4cqi,56px);position:sticky;top:104px}
@@ -171,7 +171,7 @@ body{margin:0}
 /* O desafio fecha a seção e abre a próxima */
 .challenge{margin-top:clamp(64px,7cqi,112px);padding-top:clamp(28px,3cqi,40px);border-top:1px solid var(--rule)}
 .challenge-label{grid-column:1/span 2;padding-top:.7em;color:var(--accent-ink)}
-.challenge-q{grid-column:3/span 9;margin:0;font-size:clamp(24px,2.5cqi,38px);line-height:1.22;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+.challenge-q{grid-column:3/span 9;margin:0;font-size:clamp(24px,2.5cqi,38px);line-height:var(--lh-lead);font-weight:500;letter-spacing:-.025em;text-wrap:balance}
 
 /* ---------- 02 A solução que construí ---------- */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);margin:clamp(48px,5cqi,80px) 0 0;padding:0;list-style:none}
@@ -240,11 +240,11 @@ body{margin:0}
 .annot-list li:last-child{border-bottom:1px solid var(--rule)}
 .annot-list .mk{margin-top:1px}
 .is-dark .annot-list .mk{background:#8E3544}
-.annot-list h3{margin:0;font-size:18px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.annot-list h3{margin:0;font-size:18px;line-height:var(--lh-h3);font-weight:600;letter-spacing:-.02em}
 .annot-list p{margin:6px 0 0;font-size:15px;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
 .annot-note{margin-top:28px;font-size:16px;font-weight:500}
 /* Frase de ponte: o relatório gerado aqui é o mesmo que entra na base da seção 04 */
-.bridge{margin:clamp(56px,6cqi,96px) 0 0;max-width:30em;font-size:clamp(22px,2.3cqi,34px);line-height:1.25;font-weight:500;letter-spacing:-.025em;text-wrap:balance}
+.bridge{margin:clamp(56px,6cqi,96px) 0 0;max-width:30em;font-size:clamp(22px,2.3cqi,34px);line-height:var(--lh-lead);font-weight:500;letter-spacing:-.025em;text-wrap:balance}
 
 /* ---------- 04 Conhecimento compartilhado ---------- */
 .kb{margin-top:clamp(48px,5cqi,80px);align-items:start}
@@ -271,7 +271,7 @@ body{margin:0}
 .nb-a p:last-child{margin-bottom:0}
 .nb-a b{color:var(--ink);font-weight:600}
 .kb-copy{grid-column:8/-1}
-.kb-copy p{margin:0 0 1.1em;font-size:17px;line-height:1.65;color:var(--ink-2);text-wrap:pretty}
+.kb-copy p{margin:0 0 1.1em;font-size:17px;line-height:var(--lh-body-long);color:var(--ink-2);text-wrap:pretty}
 .kb-copy p:last-child{margin-bottom:0}
 
 /* ---------- 05 Resultados e impacto (faixa escura) ---------- */
@@ -296,7 +296,7 @@ body{margin:0}
 .outs dd{margin:10px 0 0;font-size:16px;line-height:1.55;color:#A49F95;text-wrap:pretty}
 .res-close{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap);margin-top:clamp(64px,7cqi,112px)}
 .res-close p{grid-column:7/-1;margin:0;font-size:18px;line-height:1.65;color:#C9C3B8;text-wrap:pretty}
-.res-close p.lead{grid-column:1/span 6;font-size:clamp(22px,2.2cqi,32px);line-height:1.25;font-weight:500;letter-spacing:-.025em;color:#F4F1EA;text-wrap:balance}
+.res-close p.lead{grid-column:1/span 6;font-size:clamp(22px,2.2cqi,32px);line-height:var(--lh-lead);font-weight:500;letter-spacing:-.025em;color:#F4F1EA;text-wrap:balance}
 
 /* ---------- Encerramento ---------- */
 /* Encerramento em continuidade escura: a navegação usa o fundo de Resultados (sangra até as bordas) */

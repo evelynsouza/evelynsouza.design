@@ -90,8 +90,8 @@ body{margin:0}
 .nf-text{grid-column:1/span 6;min-width:0}
 .nf-title{margin:clamp(20px,2.2cqi,32px) 0 0;font-weight:600}
 .nf-code{display:block;font-size:clamp(112px,15cqi,232px);line-height:.82;letter-spacing:-.06em;margin-left:-.04em}
-.nf-head{display:block;margin-top:clamp(32px,3.4cqi,52px);max-width:17em;font-size:clamp(28px,2.6cqi,42px);line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
-.nf-lede{margin:clamp(18px,1.8cqi,26px) 0 0;max-width:34em;font-size:clamp(17px,1.45cqi,21px);line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.nf-head{display:block;margin-top:clamp(32px,3.4cqi,52px);max-width:17em;font-size:clamp(28px,2.6cqi,42px);line-height:var(--lh-title);letter-spacing:-.03em;text-wrap:balance}
+.nf-lede{margin:clamp(18px,1.8cqi,26px) 0 0;max-width:34em;font-size:clamp(17px,1.45cqi,21px);line-height:var(--lh-body);color:var(--ink-2);text-wrap:pretty}
 .cta{display:inline-flex;align-items:center;gap:12px;min-height:48px;margin-top:clamp(24px,2.4cqi,36px);font-size:17px;font-weight:600;border-bottom:1.5px solid currentColor;transition:color .25s var(--ease)}
 .cta .arr{display:inline-block;transition:transform .4s var(--ease)}
 .cta:hover{color:var(--accent-ink)}
@@ -176,7 +176,7 @@ body{margin:0}
   .nf{padding-block:48px 56px}
   .nf-text{grid-column:1/-1}
   .nf-code{font-size:clamp(96px,32cqi,148px)}
-  .nf-head{margin-top:28px;font-size:clamp(26px,7.4cqi,32px);line-height:1.15}
+  .nf-head{margin-top:28px;font-size:clamp(26px,7.4cqi,32px);line-height:var(--lh-title)}
   .nf-lede{font-size:17px}
   .nf-flow{margin-top:48px}
   .flow{max-width:none}

@@ -40,8 +40,8 @@ body{margin:0}
 /* No tema escuro o bordô base (#8E3544) fica abaixo de 3:1 como texto; usa o tom claro da paleta */
 .is-dark .accent{color:#B04A5A}
 .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gap)}
-.h2{margin:20px 0 0;font-size:clamp(32px,4cqi,60px);line-height:1.08;font-weight:600;letter-spacing:-.04em}
-.lede{margin:0;font-size:18px;line-height:1.65;color:var(--ink-2)}
+.h2{margin:20px 0 0;font-size:clamp(32px,4cqi,60px);line-height:var(--lh-title);text-wrap:balance;font-weight:600;letter-spacing:-.04em}
+.lede{margin:0;font-size:18px;line-height:var(--lh-body-long);color:var(--ink-2)}
 .label{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .sec{padding-top:var(--sec)}
 .sec-rule{display:block;height:1px;margin:0 0 var(--sec-in);border:0;background:var(--rule)}
@@ -92,8 +92,8 @@ body{margin:0}
 .back:hover{color:var(--ink)}
 .back:hover .arr{transform:translateX(-4px)}
 .open{padding-top:clamp(32px,4cqi,64px)}
-.open-title{grid-column:1/-1;margin:20px 0 0;max-width:15ch;font-size:clamp(52px,9cqi,150px);line-height:.94;font-weight:600;letter-spacing:-.055em}
-.open-sub{grid-column:1/-1;margin:clamp(28px,3.2cqi,52px) 0 0;font-size:clamp(22px,2.2cqi,32px);line-height:1.25;font-weight:500;letter-spacing:-.02em;text-wrap:balance}
+.open-title{grid-column:1/-1;margin:20px 0 0;max-width:15ch;font-size:clamp(52px,9cqi,150px);line-height:var(--lh-display);text-wrap:balance;font-weight:600;letter-spacing:-.055em}
+.open-sub{grid-column:1/-1;margin:clamp(28px,3.2cqi,52px) 0 0;font-size:clamp(22px,2.2cqi,32px);line-height:var(--lh-lead);font-weight:500;letter-spacing:-.02em;text-wrap:balance}
 .open-q{grid-column:1/span 6;margin:16px 0 0;font-size:18px;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
 /* Subtítulo: uma ideia por linha (spans .s, mesmo recurso do Case 01) */
 .open-sub .s{display:block;text-wrap:balance}
@@ -125,9 +125,9 @@ body{margin:0}
 .zoom:hover{color:var(--accent-ink)}
 
 /* ---------- Texto corrido ---------- */
-.prose p{margin:0;font-size:18px;line-height:1.7;color:var(--ink-2)}
+.prose p{margin:0;font-size:18px;line-height:var(--lh-body-long);color:var(--ink-2)}
 .prose p + p{margin-top:20px}
-.prose p.lead{font-size:clamp(20px,1.9cqi,26px);line-height:1.4;font-weight:500;letter-spacing:-.015em;color:var(--ink)}
+.prose p.lead{font-size:clamp(20px,1.9cqi,26px);line-height:var(--lh-lead);font-weight:500;letter-spacing:-.015em;color:var(--ink)}
 .h2.is-wide{max-width:22ch}
 
 /* ---------- 01 O desafio ---------- */
@@ -173,7 +173,7 @@ body{margin:0}
 .front{padding-top:24px;border-top:1px solid rgba(244,241,234,.22)}
 .front:first-child{border-top:2px solid #B04A5A;padding-top:23px}
 .front .label{color:#C9A7AD}
-.front h3{margin:14px 0 0;font-size:clamp(28px,3.2cqi,48px);line-height:1.05;font-weight:600;letter-spacing:-.035em}
+.front h3{margin:14px 0 0;font-size:clamp(28px,3.2cqi,48px);line-height:var(--lh-h3-lg);font-weight:600;letter-spacing:-.035em}
 .front p{margin:18px 0 0;max-width:44ch;font-size:18px;line-height:1.6;color:#C9C3B8}
 .fronts + .sec{padding-top:clamp(88px,9cqi,144px)}
 
@@ -199,7 +199,7 @@ body{margin:0}
 
 /* ---------- 07 Aprendizados ---------- */
 /* Título com a mesma regra tipográfica do .h2; mesma composição da seção 04 */
-.lr-title{margin:20px 0 0;font-size:clamp(32px,4cqi,60px);line-height:1.08;font-weight:600;letter-spacing:-.04em;text-wrap:balance}
+.lr-title{margin:20px 0 0;font-size:clamp(32px,4cqi,60px);line-height:var(--lh-title);font-weight:600;letter-spacing:-.04em;text-wrap:balance}
 .lr-lead{grid-column:1/span 7;margin-top:clamp(40px,4.4cqi,64px)}
 .lr-lead p.lead{text-wrap:balance}
 .lr-a{grid-column:1/span 7;margin-top:20px}
